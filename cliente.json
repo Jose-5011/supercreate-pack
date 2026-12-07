@@ -1,16 +1,16 @@
 {
- "version": "1.5.1",
+ "version": "1.5.2",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "nucleo": {
-  "version": "1.0.0",
-  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.0.0/nucleo.jar",
-  "sha256": "41bfaf6eedc0a9f159279b8e870d24763902f2b1fc6007a56615b43c52a22a66"
+  "version": "1.1.0",
+  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.1.0/nucleo.jar",
+  "sha256": "85069c0c7ae357b5576440a9e5c8248df7ee5241e7c9797e8ad832d31d6f74ce"
  },
  "lanzadera": {
-  "version": "1.0.0",
-  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.0.0/supercreate-actualizador.jar",
-  "sha256": "0bd402d8ea6d3ec3f4efba12378291312c038ac329baa1827cd8f732732fb0d6"
+  "version": "1.1.0",
+  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.1.0/supercreate-actualizador.jar",
+  "sha256": "2b3c7921953be98034d705a34d77d677385db1d2b35c8f3502d204f9ca7d87d0"
  },
  "files": [
   {
@@ -542,10 +542,10 @@
    "hash": "cdd70d36cd2837cf97b61c276b085d1517e3a4c04e495aa0da7f48af989900853f6e8ac248351d78b062bd08be7cbabc0826299e5d3afa44d94f38dc4cb83b53"
   },
   {
-   "path": "mods/supercreate-1.3.0.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.3.0/supercreate-1.3.0.jar",
+   "path": "mods/supercreate-1.3.1.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.3.1/supercreate-1.3.1.jar",
    "algo": "sha256",
-   "hash": "0bc9fc0326f9eca69d4ecd0851f7f835c71656e9897a5dacfbc520d10d501059"
+   "hash": "284c449f4989f61cc014906d56d2a5cdee30e44d2c3fcfcb543a7925203fec89"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
