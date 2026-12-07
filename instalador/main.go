@@ -223,9 +223,44 @@ func memoria() int {
 }
 
 // NeoForge está instalado solo si están su json de versión y el cliente parcheado que genera el instalador en libraries/.
+// NeoForge solo está completo si existen el json de la versión y los tres jars que generan los procesadores del instalador
+// (Minecraft parchado srg/extra y neoforge-client). Si falta uno, FML arranca sin encontrar "minecraft" ni "neoforge".
 func neoforgeInstalado(mc, ver string) bool {
-	return existe(filepath.Join(mc, "versions", "neoforge-"+ver, "neoforge-"+ver+".json")) &&
-		existe(filepath.Join(mc, "libraries", "net", "neoforged", "neoforge", ver, "neoforge-"+ver+"-client.jar"))
+	j := filepath.Join(mc, "versions", "neoforge-"+ver, "neoforge-"+ver+".json")
+	b, err := os.ReadFile(j)
+	if err != nil {
+		return false
+	}
+	var v struct {
+		Arguments struct{ Game []any } `json:"arguments"`
+	}
+	if json.Unmarshal(b, &v) != nil {
+		return false
+	}
+	arg := func(k string) string {
+		for i, a := range v.Arguments.Game {
+			if a == k && i+1 < len(v.Arguments.Game) {
+				s, _ := v.Arguments.Game[i+1].(string)
+				return s
+			}
+		}
+		return ""
+	}
+	mcv, nf := arg("--fml.mcVersion"), arg("--fml.neoFormVersion")
+	if mcv == "" || nf == "" {
+		return false
+	}
+	cl := mcv + "-" + nf
+	for _, f := range []string{
+		filepath.Join(mc, "libraries", "net", "neoforged", "neoforge", ver, "neoforge-"+ver+"-client.jar"),
+		filepath.Join(mc, "libraries", "net", "minecraft", "client", cl, "client-"+cl+"-srg.jar"),
+		filepath.Join(mc, "libraries", "net", "minecraft", "client", cl, "client-"+cl+"-extra.jar"),
+	} {
+		if st, err := os.Stat(f); err != nil || st.Size() == 0 {
+			return false
+		}
+	}
+	return true
 }
 
 func oficial(c *cliente) error {

@@ -317,13 +317,21 @@ func TestNeoforgeInstalado(t *testing.T) {
 	}
 	j := filepath.Join(mc, "versions", "neoforge-"+v, "neoforge-"+v+".json")
 	os.MkdirAll(filepath.Dir(j), 0o755)
-	os.WriteFile(j, []byte("{}"), 0o644)
+	os.WriteFile(j, []byte(`{"arguments":{"game":["--fml.mcVersion","1.21.1","--fml.neoFormVersion","20240808.144430"]}}`), 0o644)
 	if neoforgeInstalado(mc, v) {
 		t.Error("solo el json (instalación a medias) no cuenta")
 	}
-	c := filepath.Join(mc, "libraries", "net", "neoforged", "neoforge", v, "neoforge-"+v+"-client.jar")
-	os.MkdirAll(filepath.Dir(c), 0o755)
-	os.WriteFile(c, []byte("x"), 0o644)
+	poner := func(f string) {
+		os.MkdirAll(filepath.Dir(f), 0o755)
+		os.WriteFile(f, []byte("x"), 0o644)
+	}
+	poner(filepath.Join(mc, "libraries", "net", "neoforged", "neoforge", v, "neoforge-"+v+"-client.jar"))
+	cl := filepath.Join(mc, "libraries", "net", "minecraft", "client", "1.21.1-20240808.144430")
+	poner(filepath.Join(cl, "client-1.21.1-20240808.144430-srg.jar"))
+	if neoforgeInstalado(mc, v) {
+		t.Error("sin client-extra (el caso del crash: FML no encuentra minecraft) no cuenta")
+	}
+	poner(filepath.Join(cl, "client-1.21.1-20240808.144430-extra.jar"))
 	if !neoforgeInstalado(mc, v) {
 		t.Error("completa")
 	}
