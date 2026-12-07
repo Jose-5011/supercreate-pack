@@ -9,3 +9,11 @@ Se actualiza solo con [packwiz](https://packwiz.infra.link/): al abrir el juego 
 3. Dale al menos **6 GB** de RAM a la instancia.
 4. Ábrelo: la primera vez descarga todos los mods; después solo los cambios.
 5. Activa en el juego **Fresh Animations** (Resource Packs) y **Complementary Reimagined** (Shader Packs).
+
+## Cualquier otro launcher (CurseForge, oficial, Modrinth App, ATLauncher...) — Windows
+1. Crea un perfil de Minecraft **1.21.1** con **NeoForge 21.1.268** en tu launcher.
+2. Descarga [`Actualizar SuperCreate.bat`](actualizador/Actualizar%20SuperCreate.bat) y ábrelo (doble clic). La primera vez te pregunta en qué perfil instalar.
+3. Ábrelo antes de jugar cada vez que haya cambios: baja solo lo nuevo, verifica cada archivo y quita lo que ya no va.
+   Tus otros mods no se tocan (solo borra lo que él mismo instaló). Para cambiar de perfil, presiona **C** al iniciar.
+
+Mantenimiento: después de `packwiz refresh` corre `python3 tools/cliente-json.py` (genera `cliente.json`, la lista que usa el actualizador).
