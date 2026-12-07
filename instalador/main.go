@@ -185,11 +185,12 @@ func colocarLanzadera(dir string, c *cliente) (string, error) {
 	return jar, nil
 }
 
-func launcherAbierto() bool {
+// ¿Hay alguno de estos procesos corriendo? (solo Windows, con tasklist)
+func procesoAbierto(procs ...string) bool {
 	if runtime.GOOS != "windows" {
 		return false
 	}
-	for _, p := range []string{"MinecraftLauncher.exe", "Minecraft.exe"} {
+	for _, p := range procs {
 		out, _ := exec.Command("tasklist", "/FI", "IMAGENAME eq "+p, "/NH").Output()
 		if strings.Contains(strings.ToLower(string(out)), strings.ToLower(p)) {
 			return true
@@ -198,14 +199,33 @@ func launcherAbierto() bool {
 	return false
 }
 
-func esperarLauncherCerrado() {
-	for launcherAbierto() {
-		aviso("El launcher de Minecraft está abierto y reescribiría su configuración. Ciérralo por completo.")
+func esperarCerrado(nombre string, procs ...string) {
+	for procesoAbierto(procs...) {
+		aviso(nombre + " está abierto y reescribiría su configuración. Ciérralo por completo.")
 		if *fSi {
 			return
 		}
 		preguntar("  Presiona Enter cuando lo hayas cerrado... ")
 	}
+}
+
+func esperarLauncherCerrado() {
+	esperarCerrado("El launcher de Minecraft", "MinecraftLauncher.exe", "Minecraft.exe")
+}
+
+// Memoria para el juego, avisando si el equipo es justo.
+func memoria() int {
+	ram := ramGB()
+	if ram > 0 && ram < 8 {
+		aviso(fmt.Sprintf("Este equipo tiene ~%d GB de RAM; SuperCreate pide 8 GB o más y puede ir lento.", ram))
+	}
+	return memoriaGB(ram)
+}
+
+// NeoForge está instalado solo si están su json de versión y el cliente parcheado que genera el instalador en libraries/.
+func neoforgeInstalado(mc, ver string) bool {
+	return existe(filepath.Join(mc, "versions", "neoforge-"+ver, "neoforge-"+ver+".json")) &&
+		existe(filepath.Join(mc, "libraries", "net", "neoforged", "neoforge", ver, "neoforge-"+ver+"-client.jar"))
 }
 
 func oficial(c *cliente) error {
@@ -219,7 +239,7 @@ func oficial(c *cliente) error {
 	logDir = gd
 	os.MkdirAll(gd, 0o755)
 
-	if existe(filepath.Join(mc, "versions", "neoforge-"+c.Neoforge)) {
+	if neoforgeInstalado(mc, c.Neoforge) {
 		ok("NeoForge " + c.Neoforge + " ya estaba instalado")
 	} else {
 		java := buscarJava(mc, filepath.Join(gd, "java"))
@@ -239,7 +259,7 @@ func oficial(c *cliente) error {
 		info("Instalando NeoForge (puede tardar unos minutos, no cierres la ventana)...")
 		out, err := exec.Command(java, "-jar", inst, "--install-client", mc).CombinedOutput()
 		logTxt.WriteString(tail(string(out), 40) + "\n")
-		if err != nil || !existe(filepath.Join(mc, "versions", "neoforge-"+c.Neoforge)) {
+		if err != nil || !neoforgeInstalado(mc, c.Neoforge) {
 			return fmt.Errorf("falló el instalador de NeoForge: %v\n%s", err, tail(string(out), 15))
 		}
 		os.Remove(inst)
@@ -264,11 +284,13 @@ func oficial(c *cliente) error {
 	if err != nil {
 		return err
 	}
-	aplicarPerfil(m, gd, c.Neoforge, argsJVM(memoriaGB(ramGB()), agente), ahora)
+	aplicarPerfil(m, gd, c.Neoforge, argsJVM(memoria(), agente), ahora)
 	if err := guardarJSON(perfiles, m); err != nil {
 		return err
 	}
+	marcar(gd)
 	ok("Perfil SuperCreate creado en el launcher oficial")
+	info("Argumento Java puesto en el perfil (para soporte): " + agente)
 	return fin("el launcher oficial de Minecraft")
 }
 
@@ -283,9 +305,10 @@ func prism(c *cliente) error {
 	if av != "" {
 		aviso(av)
 	}
-	if err := instanciaPrism(inst, memoriaGB(ramGB()), agente, c.Minecraft, c.Neoforge); err != nil {
+	if err := instanciaPrism(inst, memoria(), agente, c.Minecraft, c.Neoforge); err != nil {
 		return err
 	}
+	marcar(filepath.Join(inst, "minecraft"))
 	ok("Instancia SuperCreate lista en " + inst)
 	return fin("Prism Launcher (Prism descargará NeoForge solo)")
 }
@@ -303,11 +326,7 @@ func curseforge(c *cliente) error {
 		if err != nil {
 			return err
 		}
-		escr := filepath.Join(casa(), "Desktop")
-		if !existe(escr) {
-			escr = casa()
-		}
-		z := filepath.Join(escr, "SuperCreate-CurseForge.zip")
+		z := filepath.Join(escritorio(casa()), "SuperCreate-CurseForge.zip")
 		if err := zipCurseForge(z, jar, c.Minecraft, c.Neoforge, c.Version); err != nil {
 			return err
 		}
@@ -315,6 +334,7 @@ func curseforge(c *cliente) error {
 		info("Impórtalo en CurseForge (Mis modpacks > Importar) y vuelve a abrir este instalador.")
 		return nil
 	}
+	esperarCerrado("CurseForge", "CurseForge.exe", "Overwolf.exe")
 	for _, d := range insts {
 		jar, err := colocarLanzadera(d, c)
 		if err != nil {
@@ -324,8 +344,13 @@ func curseforge(c *cliente) error {
 		if av != "" {
 			aviso(av)
 		}
-		if err := parcharCF(filepath.Join(d, "minecraftinstance.json"), agente, time.Now()); err != nil {
+		presente, err := parcharCF(filepath.Join(d, "minecraftinstance.json"), agente, time.Now())
+		if err != nil {
 			return err
+		}
+		if !presente {
+			aviso("Este minecraftinstance.json no traía la clave javaArgsOverride: la escribí, pero NO está verificado que tu CurseForge la lea.")
+			aviso("Si el juego no carga la lanzadera, abre la instancia > Opciones del perfil > Java y pega en argumentos: " + agente)
 		}
 		ok("Instancia parchada: " + d)
 	}
@@ -360,6 +385,13 @@ func otra(c *cliente) error {
 	info("ATLauncher: instancia > Ajustes > Argumentos Java")
 	info("Además la instancia debe ser Minecraft " + c.Minecraft + " con NeoForge " + c.Neoforge + ".")
 	return fin("tu launcher")
+}
+
+// El marcador es opcional: sin él el actualizador solo deja de apartar mods ajenos, así que un fallo no detiene nada.
+func marcar(gameDir string) {
+	if err := marcarPerfil(gameDir); err != nil {
+		aviso("No pude crear el marcador del perfil: " + err.Error())
+	}
 }
 
 func fin(launcher string) error {

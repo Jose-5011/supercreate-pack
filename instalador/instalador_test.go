@@ -14,7 +14,7 @@ import (
 var t0 = time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
 
 func TestMemoria(t *testing.T) {
-	for ram, want := range map[int]int{32: 6, 12: 6, 11: 4, 8: 4, 7: 3, 4: 3, 0: 3} {
+	for ram, want := range map[int]int{32: 6, 12: 6, 11: 4, 8: 4, 7: 4, 4: 4, 0: 4} {
 		if got := memoriaGB(ram); got != want {
 			t.Errorf("ram %d: %d, quería %d", ram, got, want)
 		}
@@ -111,8 +111,9 @@ func TestParcheCurseForge(t *testing.T) {
 	f := filepath.Join(t.TempDir(), "minecraftinstance.json")
 	os.WriteFile(f, []byte(`{"name":"SuperCreate","javaArgsOverride":null,"otro":{"x":1}}`), 0o644)
 	for i := 0; i < 2; i++ {
-		if err := parcharCF(f, "-javaagent:/j.jar", t0); err != nil {
-			t.Fatal(err)
+		pres, err := parcharCF(f, "-javaagent:/j.jar", t0)
+		if err != nil || !pres {
+			t.Fatal(pres, err)
 		}
 	}
 	m, _ := leerJSON(f)
@@ -150,17 +151,8 @@ func TestZipCurseForge(t *testing.T) {
 			}
 		}
 	}
-	if !nombres["manifest.json"] || !nombres["overrides/"+jarNombre] {
+	if !nombres["manifest.json"] || !nombres["overrides/"+jarNombre] || !nombres["overrides/.supercreate/perfil-supercreate"] {
 		t.Error(nombres)
-	}
-}
-
-func TestRutaConEspacios(t *testing.T) {
-	if a, av := argAgente("/a/b/" + jarNombre); a != "-javaagent:/a/b/"+jarNombre || av != "" {
-		t.Error(a, av)
-	}
-	if a, av := argAgente("/a b/" + jarNombre); a != "-javaagent:"+jarNombre || av == "" {
-		t.Error(a, av)
 	}
 }
 
@@ -174,5 +166,165 @@ func TestExtraerNoSaleDelDestino(t *testing.T) {
 	f.Close()
 	if err := extraer(z, filepath.Join(d, "dst")); err == nil {
 		t.Error("debió rechazar ../")
+	}
+}
+
+func TestRutaSegura(t *testing.T) {
+	for p, want := range map[string]bool{"/a/b.jar": true, "C:/ProgramData/x.jar": true, "/a b/x.jar": false, "C:/Users/José/x.jar": false, "": false, "/a\tb": false} {
+		if got := rutaSegura(p); got != want {
+			t.Errorf("%q: %v", p, got)
+		}
+	}
+}
+
+// Una rama por caso, con el SO y el sistema de archivos inyectados.
+func TestRutaAgenteRamas(t *testing.T) {
+	copias := map[string]string{}
+	copiaOK := func(src, dst string) error { copias[dst] = src; return nil }
+	copiaMal := func(string, string) error { return os.ErrPermission }
+	corta := func(r string) func(string) string { return func(string) string { return r } }
+	wjar := `C:\Users\José Luis\AppData\Roaming\.supercreate\` + jarNombre
+	casos := []struct {
+		nombre, jar string
+		e           entornoAgente
+		ruta        string
+		avisa       bool
+	}{
+		{"linux segura", "/home/u/" + jarNombre, entornoAgente{goos: "linux"}, "/home/u/" + jarNombre, false},
+		{"windows segura, barras", `C:\Users\ana\.supercreate\` + jarNombre, entornoAgente{goos: "windows"}, "C:/Users/ana/.supercreate/" + jarNombre, false},
+		{"windows espacios -> 8.3", wjar, entornoAgente{goos: "windows", corta: corta(`C:\Users\JOSLUI~1\AppData\Roaming\.supercreate\` + jarNombre)}, "C:/Users/JOSLUI~1/AppData/Roaming/.supercreate/" + jarNombre, true},
+		{"windows 8.3 con espacios se rechaza -> ProgramData", wjar, entornoAgente{goos: "windows", corta: corta(`C:\Mi carpeta\x.jar`), programData: `C:\ProgramData`, copiar: copiaOK}, "C:/ProgramData/SuperCreate/" + jarNombre, true},
+		{"windows sin 8.3 -> ProgramData", wjar, entornoAgente{goos: "windows", corta: corta(""), programData: `C:\ProgramData\`, copiar: copiaOK}, "C:/ProgramData/SuperCreate/" + jarNombre, true},
+		{"windows 8.3 no ASCII -> ProgramData", wjar, entornoAgente{goos: "windows", corta: corta(`C:\Usuarios\José\x.jar`), programData: `C:\ProgramData`, copiar: copiaOK}, "C:/ProgramData/SuperCreate/" + jarNombre, true},
+		{"windows ProgramData con espacio -> relativa", wjar, entornoAgente{goos: "windows", corta: corta(""), programData: `D:\Datos Programa`, copiar: copiaOK}, jarNombre, true},
+		{"windows ProgramData vacío -> relativa", wjar, entornoAgente{goos: "windows", corta: corta(""), copiar: copiaOK}, jarNombre, true},
+		{"windows no se puede escribir -> relativa", wjar, entornoAgente{goos: "windows", corta: corta(""), programData: `C:\ProgramData`, copiar: copiaMal}, jarNombre, true},
+		{"windows solo no ASCII (sin espacios)", `C:\Users\José\x\` + jarNombre, entornoAgente{goos: "windows", corta: corta(""), programData: `C:\ProgramData`, copiar: copiaOK}, "C:/ProgramData/SuperCreate/" + jarNombre, true},
+		{"linux espacios -> ~/.supercreate-agente", "/home/u v/" + jarNombre, entornoAgente{goos: "linux", casa: "/home/ana", copiar: copiaOK}, "/home/ana/.supercreate-agente/" + jarNombre, true},
+		{"mac no ASCII -> copia", "/Users/ana/Música/" + jarNombre, entornoAgente{goos: "darwin", casa: "/Users/ana", copiar: copiaOK}, "/Users/ana/.supercreate-agente/" + jarNombre, true},
+		{"linux casa con espacios -> relativa", "/home/u v/" + jarNombre, entornoAgente{goos: "linux", casa: "/home/ana maría", copiar: copiaOK}, jarNombre, true},
+		{"linux casa no ASCII -> relativa", "/home/u v/" + jarNombre, entornoAgente{goos: "linux", casa: "/home/maría", copiar: copiaOK}, jarNombre, true},
+		{"linux copia falla -> relativa", "/home/u v/" + jarNombre, entornoAgente{goos: "linux", casa: "/home/ana", copiar: copiaMal}, jarNombre, true},
+	}
+	for _, c := range casos {
+		ruta, av := rutaAgente(c.jar, c.e)
+		if ruta != c.ruta || (av != "") != c.avisa {
+			t.Errorf("%s: ruta %q aviso %q", c.nombre, ruta, av)
+		}
+	}
+	if len(copias) == 0 {
+		t.Error("nunca copió")
+	}
+}
+
+func TestCopiarSiCambia(t *testing.T) {
+	d := t.TempDir()
+	src, dst := filepath.Join(d, "o.jar"), filepath.Join(d, "x", "y", "d.jar")
+	os.WriteFile(src, []byte("uno"), 0o644)
+	if err := copiarSiCambia(src, dst); err != nil {
+		t.Fatal(err)
+	}
+	os.WriteFile(src, []byte("dos"), 0o644)
+	if err := copiarSiCambia(src, dst); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(dst); string(b) != "dos" {
+		t.Error(string(b))
+	}
+	if m, _ := filepath.Glob(dst + ".tmp*"); len(m) != 0 {
+		t.Error("quedó un tmp", m)
+	}
+}
+
+func TestMarcador(t *testing.T) {
+	d := t.TempDir()
+	if err := marcarPerfil(filepath.Join(d, "gd")); err != nil || !existe(filepath.Join(d, "gd", ".supercreate", "perfil-supercreate")) {
+		t.Error("sin marcador", err)
+	}
+}
+
+func TestJSONConBOMYAtomico(t *testing.T) {
+	f := filepath.Join(t.TempDir(), "launcher_profiles.json")
+	os.WriteFile(f, []byte("\xef\xbb\xbf{\"profiles\":{}}"), 0o644)
+	m, err := leerJSON(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := guardarJSON(f, m); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(f); strings.HasPrefix(string(b), "\xef\xbb\xbf") {
+		t.Error("conservó el BOM")
+	}
+	if m, _ := filepath.Glob(f + ".tmp*"); len(m) != 0 {
+		t.Error("quedó un tmp", m)
+	}
+}
+
+func TestPonerIniRobusto(t *testing.T) {
+	kv := [][2]string{{"JvmArgs", "-javaagent:/j.jar"}, {"name", "SuperCreate"}}
+	casos := map[string]string{
+		"vacío":               "",
+		"BOM y líneas vacías": "\ufeff\n\n[General]\nJvmArgs=viejo\nlastLaunchTime=5\n",
+		"sin [General]":       "lastLaunchTime=5\n[Otra]\nJvmArgs=ajeno\n",
+		"CRLF":                "[General]\r\nJvmArgs=viejo\r\nname=x\r\n",
+	}
+	for n, in := range casos {
+		out := ponerIni(in, kv)
+		if !strings.HasPrefix(out, "[General]\n") || strings.Count(out, "[General]") != 1 || strings.Count(out, "JvmArgs=-javaagent:/j.jar") != 1 || strings.Count(out, "name=SuperCreate") != 1 || strings.Contains(out, "\r") || strings.Contains(out, "\ufeff") {
+			t.Errorf("%s:\n%s", n, out)
+		}
+		if ponerIni(out, kv) != out {
+			t.Errorf("%s: no es idempotente", n)
+		}
+	}
+	if o := ponerIni("lastLaunchTime=5\n[Otra]\nJvmArgs=ajeno\n", kv); !strings.Contains(o, "JvmArgs=ajeno") || !strings.Contains(o, "lastLaunchTime=5") {
+		t.Error("tocó otra sección o perdió claves:\n" + o)
+	}
+}
+
+func TestParcheCFClaveAusente(t *testing.T) {
+	f := filepath.Join(t.TempDir(), "minecraftinstance.json")
+	os.WriteFile(f, []byte(`{"name":"SuperCreate"}`), 0o644)
+	if pres, err := parcharCF(f, "-javaagent:/j.jar", t0); err != nil || pres {
+		t.Error(pres, err)
+	}
+	if m, _ := leerJSON(f); m["javaArgsOverride"] != "-javaagent:/j.jar" {
+		t.Error(m)
+	}
+}
+
+func TestEscritorio(t *testing.T) {
+	h := t.TempDir()
+	if escritorio(h) != h {
+		t.Error("sin carpetas debe caer a la personal")
+	}
+	os.MkdirAll(filepath.Join(h, "OneDrive", "Escritorio"), 0o755)
+	if got := escritorio(h); got != filepath.Join(h, "OneDrive", "Escritorio") {
+		t.Error(got)
+	}
+	os.MkdirAll(filepath.Join(h, "Desktop"), 0o755)
+	if got := escritorio(h); got != filepath.Join(h, "Desktop") {
+		t.Error(got)
+	}
+}
+
+func TestNeoforgeInstalado(t *testing.T) {
+	mc := t.TempDir()
+	v := "21.1.268"
+	if neoforgeInstalado(mc, v) {
+		t.Error("vacío")
+	}
+	j := filepath.Join(mc, "versions", "neoforge-"+v, "neoforge-"+v+".json")
+	os.MkdirAll(filepath.Dir(j), 0o755)
+	os.WriteFile(j, []byte("{}"), 0o644)
+	if neoforgeInstalado(mc, v) {
+		t.Error("solo el json (instalación a medias) no cuenta")
+	}
+	c := filepath.Join(mc, "libraries", "net", "neoforged", "neoforge", v, "neoforge-"+v+"-client.jar")
+	os.MkdirAll(filepath.Dir(c), 0o755)
+	os.WriteFile(c, []byte("x"), 0o644)
+	if !neoforgeInstalado(mc, v) {
+		t.Error("completa")
 	}
 }

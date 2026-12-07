@@ -17,29 +17,114 @@ import (
 
 const jarNombre = "supercreate-actualizador.jar"
 
-// RAM total (GB) -> memoria para el juego.
+// RAM total (GB) -> memoria para el juego: mínimo 4 GB (el pack con Create/Sable no cabe en menos), 6 con 12 GB o más.
 func memoriaGB(ram int) int {
-	switch {
-	case ram >= 12:
+	if ram >= 12 {
 		return 6
-	case ram >= 8:
-		return 4
 	}
-	return 3
+	return 4
 }
 
-// El launcher oficial parte los args por espacios y no respeta comillas:
-// con espacios usamos ruta corta 8.3 (Windows) o relativa (el cwd es el gameDir).
-func argAgente(jar string) (arg, aviso string) {
-	if !strings.Contains(jar, " ") {
-		return "-javaagent:" + jar, ""
+// Rutas "seguras" para -javaagent: el launcher oficial parte los args por espacios sin respetar comillas, y una ruta con
+// acentos puede llegar mal codificada a la JVM (si no resuelve, la JVM muere al arrancar sin dejar log).
+func rutaSegura(p string) bool {
+	if p == "" {
+		return false
 	}
-	if runtime.GOOS == "windows" {
-		if c := rutaCorta(jar); c != "" && !strings.Contains(c, " ") {
-			return "-javaagent:" + c, ""
+	for _, r := range p {
+		if r > 126 || r <= ' ' { // no ASCII imprimible, espacios o controles
+			return false
 		}
 	}
-	return "-javaagent:" + filepath.Base(jar), "La ruta tiene espacios; uso ruta relativa (" + jarNombre + "), que funciona porque el launcher corre dentro de esa carpeta."
+	return true
+}
+
+// Todo lo que argAgente toca del sistema, inyectable para probar cada rama en cualquier SO.
+type entornoAgente struct {
+	goos        string
+	programData string              // %ProgramData% (solo Windows)
+	casa        string              // carpeta personal
+	corta       func(string) string // ruta 8.3 (solo Windows)
+	copiar      func(src, dst string) error
+}
+
+func entornoReal() entornoAgente {
+	return entornoAgente{goos: runtime.GOOS, programData: os.Getenv("ProgramData"), casa: casa(), corta: rutaCorta, copiar: copiarSiCambia}
+}
+
+func copiarSiCambia(src, dst string) error {
+	if h := sha256de(src); h != "" && h == sha256de(dst) {
+		return nil // ya está igual (y quizá abierta por un juego en marcha: no se puede reescribir en Windows)
+	}
+	b, err := os.ReadFile(src)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+		return err
+	}
+	return escribirAtomico(dst, b, 0o755)
+}
+
+// Ruta que va tras "-javaagent:". En orden: la del jar si es segura; 8.3 (Windows); copia en una ruta segura; relativa con aviso.
+// En Windows siempre con "/" (Java la acepta y evita escapes en el ini de Prism).
+func rutaAgente(jar string, e entornoAgente) (ruta, aviso string) {
+	win := e.goos == "windows"
+	barras := func(p string) string {
+		if win {
+			return strings.ReplaceAll(p, `\`, "/")
+		}
+		return p
+	}
+	if rutaSegura(jar) {
+		return barras(jar), ""
+	}
+	if win && e.corta != nil {
+		if c := e.corta(jar); rutaSegura(c) {
+			return barras(c), "La ruta tiene espacios o acentos; uso su forma corta (8.3)."
+		}
+	}
+	var dst string
+	if win {
+		if rutaSegura(e.programData) {
+			dst = barras(strings.TrimRight(e.programData, `\/`)) + "/SuperCreate/" + jarNombre
+		}
+	} else if e.casa != "" {
+		dst = e.casa + "/.supercreate-agente/" + jarNombre
+	}
+	if rutaSegura(dst) {
+		if err := e.copiar(jar, dst); err == nil {
+			return dst, "La ruta tiene espacios o acentos y no hay forma corta; copié la lanzadera a " + dst + " (se actualiza al volver a correr el instalador)."
+		}
+	}
+	return jarNombre, "La ruta tiene espacios o acentos y no pude copiar la lanzadera a otra parte; uso ruta relativa (" + jarNombre + "), que funciona solo si el launcher corre dentro de esa carpeta."
+}
+
+func argAgente(jar string) (arg, aviso string) {
+	r, av := rutaAgente(jar, entornoReal())
+	return "-javaagent:" + r, av
+}
+
+// Escritura atómica: un corte a medias no deja el archivo del launcher truncado.
+func escribirAtomico(ruta string, b []byte, perm os.FileMode) error {
+	tmp := ruta + ".tmp-supercreate"
+	if err := os.WriteFile(tmp, b, perm); err != nil {
+		return err
+	}
+	if err := os.Rename(tmp, ruta); err != nil {
+		os.Remove(tmp)
+		return err
+	}
+	return nil
+}
+
+// Marca la carpeta de juego como creada por este instalador: el actualizador solo aparta mods ajenos donde existe.
+func marcarPerfil(gameDir string) error {
+	d := filepath.Join(gameDir, ".supercreate")
+	if err := os.MkdirAll(d, 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(d, "perfil-supercreate"), []byte("perfil creado por el instalador de SuperCreate\n"), 0o644)
 }
 
 func leerJSON(ruta string) (map[string]any, error) {
@@ -47,6 +132,7 @@ func leerJSON(ruta string) (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
+	b = bytes.TrimPrefix(b, []byte("\xef\xbb\xbf")) // BOM
 	d := json.NewDecoder(bytes.NewReader(b))
 	d.UseNumber() // no reescribir enteros grandes como 1e+06
 	var m map[string]any
@@ -64,7 +150,7 @@ func guardarJSON(ruta string, m map[string]any) error {
 	if err := e.Encode(m); err != nil {
 		return err
 	}
-	return os.WriteFile(ruta, b.Bytes(), 0o644)
+	return escribirAtomico(ruta, b.Bytes(), 0o644)
 }
 
 func respaldar(ruta string, ahora time.Time) (string, error) {
@@ -107,21 +193,41 @@ func argsJVM(gb int, agente string) string {
 	return fmt.Sprintf("-Xmx%dG -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 %s", gb, agente)
 }
 
-// Pone claves en un .cfg tipo ini (sección [General]); conserva lo demás.
+// Pone claves en la sección [General] de un .cfg tipo ini; conserva lo demás. Tolera BOM, líneas vacías al inicio y falta de [General].
 func ponerIni(texto string, kv [][2]string) string {
+	texto = strings.TrimPrefix(texto, "\ufeff")
 	lineas := strings.Split(strings.ReplaceAll(texto, "\r\n", "\n"), "\n")
-	if strings.TrimSpace(texto) == "" {
-		lineas = []string{"[General]"}
+	for len(lineas) > 0 && strings.TrimSpace(lineas[0]) == "" {
+		lineas = lineas[1:]
+	}
+	gen := -1
+	for i, l := range lineas {
+		if strings.EqualFold(strings.TrimSpace(l), "[General]") {
+			gen = i
+			break
+		}
+	}
+	if gen < 0 {
+		lineas = append([]string{"[General]"}, lineas...)
+		gen = 0
+	}
+	fin := len(lineas) // la sección termina en el siguiente "[...]"
+	for i := gen + 1; i < len(lineas); i++ {
+		if t := strings.TrimSpace(lineas[i]); strings.HasPrefix(t, "[") && strings.HasSuffix(t, "]") {
+			fin = i
+			break
+		}
 	}
 	for _, par := range kv {
 		hecho := false
-		for i, l := range lineas {
-			if strings.HasPrefix(l, par[0]+"=") {
+		for i := gen + 1; i < fin; i++ {
+			if strings.HasPrefix(lineas[i], par[0]+"=") {
 				lineas[i], hecho = par[0]+"="+par[1], true
 			}
 		}
 		if !hecho {
-			lineas = append(lineas[:1], append([]string{par[0] + "=" + par[1]}, lineas[1:]...)...)
+			lineas = append(lineas[:gen+1], append([]string{par[0] + "=" + par[1]}, lineas[gen+1:]...)...)
+			fin++
 		}
 	}
 	return strings.TrimRight(strings.Join(lineas, "\n"), "\n") + "\n"
@@ -150,14 +256,14 @@ func instanciaPrism(inst string, gb int, agente, mc, neoforge string) error {
 		{"OverrideJavaArgs", "true"}, {"JvmArgs", agente},
 		{"OverrideMemory", "true"}, {"MaxMemAlloc", fmt.Sprint(gb * 1024)}, {"MinMemAlloc", "1024"},
 	})
-	if err := os.WriteFile(cfg, []byte(txt), 0o644); err != nil {
+	if err := escribirAtomico(cfg, []byte(txt), 0o644); err != nil {
 		return err
 	}
 	pack := filepath.Join(inst, "mmc-pack.json")
 	if _, err := os.Stat(pack); err == nil {
 		return nil // ya existe: no pisar componentes del jugador
 	}
-	return os.WriteFile(pack, []byte(prismMMC(mc, neoforge)), 0o644)
+	return escribirAtomico(pack, []byte(prismMMC(mc, neoforge)), 0o644)
 }
 
 // Zip importable en CurseForge, con la lanzadera en overrides/.
@@ -184,6 +290,8 @@ func zipCurseForge(destino, jar, mc, neoforge, version string) error {
 	if err := e.Encode(m); err != nil {
 		return err
 	}
+	w, _ = z.Create("overrides/.supercreate/perfil-supercreate") // marcador: ver marcarPerfil
+	w.Write([]byte("perfil creado por el instalador de SuperCreate\n"))
 	w, _ = z.Create("overrides/" + jarNombre)
 	b, err := os.ReadFile(jar)
 	if err != nil {
@@ -195,15 +303,27 @@ func zipCurseForge(destino, jar, mc, neoforge, version string) error {
 	return z.Close()
 }
 
-// Pone javaArgsOverride en minecraftinstance.json (campo de CurseForge App; sin verificar en vivo).
-func parcharCF(ruta, agente string, ahora time.Time) error {
+// Pone javaArgsOverride en minecraftinstance.json (campo de CurseForge App). Devuelve si la clave ya existía: si no, no está
+// verificado que esta versión de CurseForge la lea.
+func parcharCF(ruta, agente string, ahora time.Time) (clavePresente bool, err error) {
 	m, err := leerJSON(ruta)
 	if err != nil {
-		return err
+		return false, err
 	}
 	if _, err := respaldar(ruta, ahora); err != nil {
-		return err
+		return false, err
 	}
+	_, clavePresente = m["javaArgsOverride"]
 	m["javaArgsOverride"] = agente
-	return guardarJSON(ruta, m)
+	return clavePresente, guardarJSON(ruta, m)
+}
+
+// Carpeta donde dejar el zip: Escritorio normal, en español, o redirigido a OneDrive; si no, la carpeta personal.
+func escritorio(casa string) string {
+	for _, d := range []string{"Desktop", "Escritorio", filepath.Join("OneDrive", "Desktop"), filepath.Join("OneDrive", "Escritorio")} {
+		if p := filepath.Join(casa, d); existe(p) {
+			return p
+		}
+	}
+	return casa
 }
