@@ -11,7 +11,7 @@ Se actualiza solo con [packwiz](https://packwiz.infra.link/): al abrir el juego 
 5. Activa en el juego **Fresh Animations** (Resource Packs) y **Complementary Reimagined** (Shader Packs).
 
 ## Instalador (recomendado, cualquier launcher)
-Descarga **SuperCreate-Instalador.exe** de la [última release del instalador](https://github.com/Jose-5011/supercreate-pack/releases/tag/instalador-v1.1.0) y ábrelo.
+Descarga **SuperCreate-Instalador.exe** de la [última release del instalador](https://github.com/Jose-5011/supercreate-pack/releases/tag/instalador-v1.1.1) y ábrelo.
 Instala NeoForge, crea el perfil **SuperCreate** en tu launcher (oficial, Prism o CurseForge; en otros te dice qué pegar) y le pone el actualizador:
 cada vez que le des **Jugar**, baja solo lo que cambió del pack antes de que cargue el juego. No hay que volver a correr nada.
 Windows puede avisar "editor desconocido" (no está firmado): *Más información → Ejecutar de todas formas*.
