@@ -1,0 +1,13 @@
+name = "Create: Northstar - Structures"
+filename = "northstar_structures-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eqWqcloq/versions/HmklkahQ/northstar_structures-1.1.0.jar"
+hash-format = "sha512"
+hash = "9500932eb1aa699c3c839443b51349eeba00960fcf7320c293c9652864a881d23980a445d4867e78b971d958155df451338d52a74587c41bbe3ea05be83bc83d"
+
+[update]
+[update.modrinth]
+mod-id = "eqWqcloq"
+version = "HmklkahQ"

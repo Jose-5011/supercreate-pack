@@ -1,0 +1,13 @@
+name = "SuperCreate"
+author = "José Luis"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "c518620ff5f319f93927d298c2a9efae40d2ddb809ba3d25bb29449a8bca6ee7"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"
