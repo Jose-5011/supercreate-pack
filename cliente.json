@@ -2,6 +2,16 @@
  "version": "1.5.1",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
+ "nucleo": {
+  "version": "1.0.0",
+  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.0.0/nucleo.jar",
+  "sha256": "41bfaf6eedc0a9f159279b8e870d24763902f2b1fc6007a56615b43c52a22a66"
+ },
+ "lanzadera": {
+  "version": "1.0.0",
+  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.0.0/supercreate-actualizador.jar",
+  "sha256": "0bd402d8ea6d3ec3f4efba12378291312c038ac329baa1827cd8f732732fb0d6"
+ },
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
