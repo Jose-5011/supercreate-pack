@@ -287,6 +287,10 @@ func oficial(c *cliente) error {
 		}
 		info("Java: " + java)
 		inst := filepath.Join(gd, "neoforge-installer.jar")
+		info("Revisando el Minecraft " + c.Minecraft + " del launcher...")
+		if err := repararVanilla(mc, c.Minecraft); err != nil {
+			return fmt.Errorf("no pude preparar Minecraft %s: %w", c.Minecraft, err)
+		}
 		info("Bajando el instalador de NeoForge...")
 		if err := bajar("https://maven.neoforged.net/releases/net/neoforged/neoforge/"+c.Neoforge+"/neoforge-"+c.Neoforge+"-installer.jar", inst); err != nil {
 			return err

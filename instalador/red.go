@@ -6,8 +6,10 @@ import (
 	"archive/tar"
 	"archive/zip"
 	"compress/gzip"
+	"crypto/sha1"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -258,4 +260,70 @@ func bajarJRE(dirJava string) (string, error) {
 		return j, nil
 	}
 	return "", fmt.Errorf("se descargó el JRE pero no encuentro java dentro de %s", dirJava)
+}
+
+// repararVanilla revisa versions/<v>/<v>.jar contra el sha1 que publica Mojang y lo vuelve a bajar si falta o está dañado.
+// El instalador de NeoForge reutiliza ese jar sin verificarlo: uno cortado hace fallar sus procesadores ("zip END header not found")
+// y deja NeoForge a medias (FML arranca sin encontrar minecraft ni neoforge).
+func repararVanilla(mc, ver string) error {
+	var man struct {
+		Versions []struct{ ID, URL string } `json:"versions"`
+	}
+	if err := bajarJSONa("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json", &man); err != nil {
+		return err
+	}
+	url := ""
+	for _, v := range man.Versions {
+		if v.ID == ver {
+			url = v.URL
+		}
+	}
+	if url == "" {
+		return fmt.Errorf("Mojang no lista la versión %s", ver)
+	}
+	var vj struct {
+		Downloads struct {
+			Client struct{ SHA1, URL string } `json:"client"`
+		} `json:"downloads"`
+	}
+	if err := bajarJSONa(url, &vj); err != nil {
+		return err
+	}
+	jar := filepath.Join(mc, "versions", ver, ver+".jar")
+	if sha1de(jar) == vj.Downloads.Client.SHA1 {
+		return nil
+	}
+	if existe(jar) {
+		aviso("El Minecraft " + ver + " de tu launcher está dañado; lo vuelvo a bajar.")
+	}
+	if err := bajar(vj.Downloads.Client.URL, jar); err != nil {
+		return err
+	}
+	if sha1de(jar) != vj.Downloads.Client.SHA1 {
+		return fmt.Errorf("el Minecraft %s bajado no coincide con el de Mojang; revisa tu conexión y reintenta", ver)
+	}
+	return nil
+}
+
+func bajarJSONa(url string, v any) error {
+	r, err := http1.Get(url)
+	if err != nil {
+		return err
+	}
+	defer r.Body.Close()
+	if r.StatusCode != 200 {
+		return fmt.Errorf("%s respondió %s", url, r.Status)
+	}
+	return json.NewDecoder(r.Body).Decode(v)
+}
+
+func sha1de(ruta string) string {
+	f, err := os.Open(ruta)
+	if err != nil {
+		return ""
+	}
+	defer f.Close()
+	h := sha1.New()
+	io.Copy(h, f)
+	return hex.EncodeToString(h.Sum(nil))
 }
