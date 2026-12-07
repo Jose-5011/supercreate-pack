@@ -1,0 +1,4 @@
+{
+ "nucleo": {"version": "1.0.0", "archivo": "nucleo.jar"},
+ "lanzadera": {"version": "1.0.0", "archivo": "supercreate-actualizador.jar"}
+}
