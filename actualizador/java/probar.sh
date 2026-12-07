@@ -32,7 +32,7 @@ J
 }
 correr() { # $1=gameDir ; imprime la salida del juego
   mkdir -p $1
-  $JAVA -Djava.awt.headless=true -Dsupercreate.manifiesto=file://$T/cliente.json -javaagent:$B/supercreate-actualizador.jar \
+  $JAVA ${PROP:-} -Djava.awt.headless=true -Dsupercreate.pruebas=true -Dsupercreate.manifiesto=file://$T/cliente.json -javaagent:$B/supercreate-actualizador.jar \
     -cp $T/clases Falso --gameDir $1 2>&1
 }
 log() { cat $1/.supercreate/actualizador.log; }
@@ -58,10 +58,17 @@ chk "c.jar borrado" '[ ! -e $G/mods/c.jar ] && [ -e $G/mods/a.jar ]'
 chk "log dice 1 quitados" 'log $G | grep -q "0 nuevos, 1 quitados"'
 
 echo "== Caso 4: jar ajeno sin estado se aparta"
-G4=$T/g4; mkdir -p $G4/mods; echo ajeno > $G4/mods/otro.jar; echo nota > $G4/mods/leeme.txt
+G4=$T/g4; mkdir -p $G4/mods $G4/.supercreate; echo ajeno > $G4/mods/otro.jar; echo nota > $G4/mods/leeme.txt
+touch $G4/.supercreate/perfil-supercreate   # marcador que deja el instalador
 out=$(correr $G4)
 chk "otro.jar en _desactivados_supercreate" '[ -f $G4/mods/_desactivados_supercreate/otro.jar ] && [ ! -e $G4/mods/otro.jar ]'
 chk "leeme.txt intacto, pack instalado" '[ -f $G4/mods/leeme.txt ] && [ -f $G4/mods/a.jar ]'
+
+echo "== Caso 4b: sin marcador del instalador no se mueve nada ajeno"
+G4b=$T/g4b; mkdir -p $G4b/mods; echo ajeno > $G4b/mods/otro.jar
+out=$(correr $G4b)
+chk "otro.jar sigue en mods/, pack instalado" '[ -f $G4b/mods/otro.jar ] && [ ! -d $G4b/mods/_desactivados_supercreate ] && [ -f $G4b/mods/a.jar ]'
+chk "el log lo menciona" 'log $G4b | grep -q "ajeno (no se toca"'
 
 echo "== Caso 5: hash malo no reemplaza y el juego arranca"
 G5=$T/g5; mkdir -p $G5/mods; echo viejo > $G5/mods/a.jar
@@ -89,8 +96,63 @@ chk "nucleo-2 bajado y nucleo-1 borrado" '[ -f $G7/.supercreate/nucleo-2.jar ] &
 chk "el juego arrancó" '[[ $out == *"JUEGO ARRANCÓ"* ]]'
 chk "el núcleo nuevo se usó (y sincronizó)" 'log $G7 | grep -q "Bajando núcleo 2" && [ $(log $G7 | grep -c "\[nucleo\] Pack") = 2 ]'
 
+echo "== Caso 8: archivo que no se puede borrar/reemplazar no aborta la sincronización"
+NUC=1; manifiesto $T/cliente.json a b c; G8=$T/g8; correr $G8 >/dev/null
+manifiesto $T/cliente.json a b
+rm -f $G8/mods/c.jar; mkdir -p $G8/mods/c.jar; echo x > $G8/mods/c.jar/dentro   # c.jar "bloqueado": ahora es un directorio con contenido
+echo '{"version":"9.9.9","files":["mods/a.jar","mods/b.jar","mods/c.jar"]}' > $G8/.supercreate-actualizador.json
+rm -f $G8/mods/b.jar
+out=$(correr $G8)
+chk "el juego arrancó y repuso b.jar" '[[ $out == *"JUEGO ARRANCÓ"* ]] && [ -f $G8/mods/b.jar ]'
+chk "el log registra que no pudo quitar c.jar" 'log $G8 | grep -q "no pude quitar mods/c.jar"'
+G8b=$T/g8b; mkdir -p $G8b/mods/a.jar; echo x > $G8b/mods/a.jar/dentro   # a.jar del pack no se puede reemplazar
+manifiesto $T/cliente.json a b
+out=$(correr $G8b)
+chk "a.jar falla pero b.jar se instala y el juego arranca" '[[ $out == *"JUEGO ARRANCÓ"* ]] && [ -f $G8b/mods/b.jar ] && log $G8b | grep -q "FALLÓ mods/a.jar"'
+
+echo "== Caso 9: descarga que se estanca se cancela y el juego sigue"
+cat > $T/lento.py <<'P'
+import http.server, sys, time
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200); self.send_header("Content-Length", "100000"); self.end_headers()
+        self.wfile.write(b"x" * 500); self.wfile.flush(); time.sleep(120)
+    def log_message(self, *a): pass
+http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
+P
+python3 $T/lento.py 18765 & SP=$!
+sleep 1
+NUC=1; manifiesto $T/cliente.json a
+sed -i 's#"files":\[#"files":[{"path":"mods/lento.jar","url":"http://127.0.0.1:18765/lento.jar","algo":"sha1","hash":"0000000000000000000000000000000000000000"},#' $T/cliente.json
+G9=$T/g9; t1=$(date +%s)
+PROP="-Dsupercreate.sinAvanceSeg=3" out=$(correr $G9)
+t2=$(date +%s); kill $SP 2>/dev/null
+chk "el juego arrancó en menos de 30 s" '[[ $out == *"JUEGO ARRANCÓ"* ]] && [ $((t2-t1)) -lt 30 ]'
+chk "lento.jar falló por estancamiento, a.jar sí se instaló" 'log $G9 | grep -q "cancelada una descarga: sin avance" && log $G9 | grep -q "FALLÓ mods/lento.jar" && [ -f $G9/mods/a.jar ] && [ ! -e $G9/mods/lento.jar.part ]'
+
+echo "== Caso 10: http:// y file:// fuera de pruebas se rechazan"
+NUC=1; manifiesto $T/cliente.json a; G10=$T/g10; mkdir -p $G10
+out=$($JAVA -Djava.awt.headless=true -Dsupercreate.manifiesto=file://$T/cliente.json -javaagent:$B/supercreate-actualizador.jar -cp $T/clases Falso --gameDir $G10 2>&1)
+chk "el juego arrancó sin tocar nada" '[[ $out == *"JUEGO ARRANCÓ"* ]] && [ ! -e $G10/mods/a.jar ] && log $G10 | grep -q "URL no permitida"'
+
+echo "== Caso 11: ventana sin pantalla utilizable no tumba nada"
+G11=$T/g11; mkdir -p $G11
+out=$(DISPLAY=:99 correr $G11)   # DISPLAY falso: se lanza el proceso de la ventana y este muere sin servidor X
+chk "el juego arrancó, a.jar instalado, progreso en consola" '[[ $out == *"JUEGO ARRANCÓ"* ]] && [ -f $G11/mods/a.jar ] && [[ $out == *"[SuperCreate] Bajando"* ]]'
+chk "sin procesos Ventana huérfanos" '! pgrep -f mx.supercreate.actualizador.Ventana >/dev/null'
+
+echo "== Caso 12: núcleo nuevo no bajable -> plan B solo con sha verificado"
+NUC=1; manifiesto $T/cliente.json a; G12=$T/g12; correr $G12 >/dev/null   # deja nucleo-1.jar + .sha256
+NUC=2; manifiesto $T/cliente.json a; mv $T/web/nucleo-2.jar $T/web/nucleo-2.jar.bak
+out=$(correr $G12)
+chk "usó nucleo-1 verificado" '[[ $out == *"JUEGO ARRANCÓ"* ]] && log $G12 | grep -q "Plan B: uso el núcleo 1"'
+echo corrupto >> $G12/.supercreate/nucleo-1.jar
+out=$(correr $G12)
+chk "nucleo-1 alterado se descarta" '[[ $out == *"JUEGO ARRANCÓ"* ]] && log $G12 | grep -q "descarto nucleo-1.jar"'
+mv $T/web/nucleo-2.jar.bak $T/web/nucleo-2.jar
+
 echo "== Extra: soloRevisar sobre el cliente.json real de GitHub"
-out=$($JAVA -Djava.awt.headless=true -Dsupercreate.soloRevisar=true -javaagent:$B/supercreate-actualizador.jar -cp $T/clases Falso --gameDir $T/real 2>&1)
+out=$($JAVA -Djava.awt.headless=true -Dsupercreate.pruebas=true -Dsupercreate.soloRevisar=true -javaagent:$B/supercreate-actualizador.jar -cp $T/clases Falso --gameDir $T/real 2>&1)
 echo "  $out" | head -3
 chk "lista archivos sin bajar" '[[ $out == *"soloRevisar: pack"* ]] && [ -z "$(ls $T/real/mods 2>/dev/null)" ]'
 

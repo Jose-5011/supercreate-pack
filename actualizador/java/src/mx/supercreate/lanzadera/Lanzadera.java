@@ -31,15 +31,27 @@ public final class Lanzadera {
         Files.createDirectories(datos);
         String url = System.getProperty("supercreate.manifiesto", MANIFIESTO);
         String json = null;
+        boolean fresco = false; // true si salió de la red y no del caché
         try {
             json = new String(leer(url), StandardCharsets.UTF_8);
+            if (json.startsWith("\uFEFF")) json = json.substring(1);
             if (!json.contains("\"files\"")) throw new IOException("manifiesto sin files");
-            if (!Boolean.getBoolean("supercreate.soloRevisar")) Files.writeString(datos.resolve("cliente.json"), json);
+            fresco = true;
         } catch (Exception e) { // sin red: se usa el último bueno
             log("No se pudo bajar el manifiesto (" + e + "); se usa el caché");
             json = null;
-            Path cache = datos.resolve("cliente.json");
-            if (Files.exists(cache)) json = Files.readString(cache);
+            try {
+                Path cache = datos.resolve("cliente.json");
+                if (Files.exists(cache)) json = Files.readString(cache);
+                if (json != null && json.startsWith("\uFEFF")) json = json.substring(1);
+            } catch (Exception e2) { log("caché ilegible: " + e2); }
+        }
+        if (json != null && !Boolean.getBoolean("supercreate.soloRevisar") && fresco) { // guardar el caché NO debe descartar un manifiesto bueno
+            try {
+                Path cache = datos.resolve("cliente.json"), tmp = datos.resolve("cliente.json.tmp");
+                Files.writeString(tmp, json);
+                Files.move(tmp, cache, StandardCopyOption.REPLACE_EXISTING);
+            } catch (Exception e) { log("No pude guardar el caché del manifiesto: " + e); }
         }
         if (json == null) { log("Sin manifiesto ni caché; el juego sigue sin actualizar"); return; }
 
@@ -63,11 +75,13 @@ public final class Lanzadera {
         return Path.of(m.find() ? m.group(1).trim() : System.getProperty("user.dir")).toAbsolutePath();
     }
 
-    /** Devuelve el jar del núcleo que toca usar (el del manifiesto, o uno viejo si no se pudo bajar). */
+    /** Devuelve el jar del núcleo que toca usar (el del manifiesto, o uno viejo verificado si no se pudo bajar). */
     static Path nucleo(String json) throws Exception {
         Matcher n = Pattern.compile("\"nucleo\"\\s*:\\s*\\{([^}]*)\\}").matcher(json);
+        String vDecl = null, shaDecl = null;
         if (n.find()) {
             String v = campo(n.group(1), "version"), u = campo(n.group(1), "url"), sha = campo(n.group(1), "sha256");
+            vDecl = v; shaDecl = sha;
             if (v != null && u != null && sha != null && v.matches("[\\w.+-]+")) {
                 Path jar = datos.resolve("nucleo-" + v + ".jar");
                 try {
@@ -78,19 +92,36 @@ public final class Lanzadera {
                         if (!sha(part, "SHA-256").equalsIgnoreCase(sha)) { Files.delete(part); throw new IOException("sha256 del núcleo distinto"); }
                         Files.move(part, jar, StandardCopyOption.REPLACE_EXISTING);
                     }
-                    try (Stream<Path> s = Files.list(datos)) { // fuera los núcleos viejos
-                        for (Path p : s.filter(p -> p.getFileName().toString().matches("nucleo-.*\\.jar") && !p.equals(jar)).toList()) Files.deleteIfExists(p);
-                    }
+                    try { // el sha256 declarado al bajarlo: sirve para verificarlo si algún día toca usarlo como plan B
+                        Files.writeString(datos.resolve("nucleo-" + v + ".jar.sha256"), sha.toLowerCase());
+                    } catch (Exception e) { log("no pude guardar el .sha256 del núcleo: " + e); }
+                    try (Stream<Path> s = Files.list(datos)) { // fuera los núcleos viejos; si no se puede, no importa
+                        for (Path p : s.filter(p -> p.getFileName().toString().matches("nucleo-.*\\.jar(\\.sha256)?")
+                                && !p.getFileName().toString().startsWith(jar.getFileName().toString())).toList()) {
+                            try { Files.deleteIfExists(p); } catch (Exception e) { log("no pude borrar " + p.getFileName() + ": " + e); }
+                        }
+                    } catch (Exception e) { log("no pude limpiar núcleos viejos: " + e); }
                     return jar;
                 } catch (Exception e) {
                     log("No se pudo preparar el núcleo " + v + ": " + e);
                 }
             }
         }
-        try (Stream<Path> s = Files.list(datos)) { // plan B: el núcleo más reciente que haya en disco
-            return s.filter(p -> p.getFileName().toString().matches("nucleo-.*\\.jar"))
-                    .max(Comparator.comparingLong(p -> p.toFile().lastModified())).orElse(null);
+        // Plan B: el núcleo más reciente en disco, pero solo uno cuyo sha256 sea el declarado por el manifiesto o el que se verificó al bajarlo
+        try (Stream<Path> s = Files.list(datos)) {
+            for (Path p : s.filter(p -> p.getFileName().toString().matches("nucleo-.*\\.jar"))
+                    .sorted(Comparator.comparingLong((Path p) -> p.toFile().lastModified()).reversed()).toList()) {
+                try {
+                    String nombre = p.getFileName().toString(), v = nombre.substring(7, nombre.length() - 4), real = sha(p, "SHA-256");
+                    Path side = datos.resolve(nombre + ".sha256");
+                    boolean bien = (shaDecl != null && v.equals(vDecl) && real.equalsIgnoreCase(shaDecl))
+                            || (Files.exists(side) && real.equalsIgnoreCase(Files.readString(side).trim()));
+                    if (bien) { log("Plan B: uso el núcleo " + v); return p; }
+                    log("Plan B: descarto " + nombre + " (no se puede verificar)");
+                } catch (Exception e) { log("Plan B: " + p.getFileName() + ": " + e); }
+            }
         }
+        return null;
     }
 
     /** Dice cuántos archivos bajaría, sin bajar nada. */
@@ -115,12 +146,24 @@ public final class Lanzadera {
         return m.find() ? m.group(1) : null;
     }
 
+    /** Solo https; file:// y http://127.0.0.1 únicamente con -Dsupercreate.pruebas=true. */
+    static boolean urlPermitida(String u) {
+        if (u.startsWith("https://")) return true;
+        return Boolean.getBoolean("supercreate.pruebas") && (u.startsWith("file:") || u.startsWith("http://127.0.0.1") || u.startsWith("http://localhost"));
+    }
+
     static byte[] leer(String url) throws IOException {
+        if (!urlPermitida(url)) throw new IOException("URL no permitida (solo https): " + url);
         URLConnection c = URI.create(url).toURL().openConnection();
         c.setConnectTimeout(10_000);
         c.setReadTimeout(10_000);
         c.setRequestProperty("User-Agent", "SuperCreate-actualizador");
-        try (InputStream in = c.getInputStream()) { return in.readAllBytes(); }
+        try (InputStream in = c.getInputStream()) {
+            if (c instanceof HttpURLConnection h && h.getResponseCode() != 200) throw new IOException("HTTP " + h.getResponseCode());
+            return in.readAllBytes();
+        } finally {
+            if (c instanceof HttpURLConnection h) h.disconnect();
+        }
     }
 
     static String sha(Path p, String algo) throws Exception {

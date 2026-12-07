@@ -74,7 +74,7 @@ $pack = [Text.Encoding]::UTF8.GetString($web.DownloadData("$Repo/cliente.json"))
 Write-Host "Pack $($pack.version) - necesita Minecraft $($pack.minecraft) con NeoForge $($pack.neoforge)`n"
 
 $statePath = Join-Path $dir $StateName
-$old = if (Test-Path $statePath) { @((Get-Content $statePath -Raw | ConvertFrom-Json).files) } else { $null }
+$old = if (Test-Path $statePath) { @((Get-Content $statePath -Raw -Encoding UTF8 | ConvertFrom-Json).files) } else { $null }
 $want = @{}
 $new = 0; $fail = @()
 foreach ($f in $pack.files) {
@@ -112,7 +112,7 @@ foreach ($p in $gone) { Remove-Item -Force (Join-Path $dir $p); Write-Host "  qu
 
 # Guardar qué instalamos (solo lo que de verdad quedó bien)
 $ok = @($want.Keys | Where-Object { Test-Path (Join-Path $dir $_) } | Sort-Object)
-@{ version = $pack.version; files = $ok } | ConvertTo-Json | Set-Content $statePath
+@{ version = $pack.version; files = $ok } | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
 
 Write-Host ""
 if ($fail.Count -gt 0) {

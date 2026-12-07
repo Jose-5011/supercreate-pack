@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera cliente.json (lista de archivos del cliente con URL y hash) para el actualizador universal.
 Correr después de `packwiz refresh`, en cada cambio del pack: python3 tools/cliente-json.py"""
-import glob, hashlib, json, os, tomllib
+import glob, hashlib, json, os, tomllib, urllib.parse
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 pack = tomllib.load(open('pack.toml', 'rb'))
 files = []
@@ -12,7 +12,7 @@ for f in sorted(glob.glob('*/*.pw.toml')):
     url = dl.get('url')
     if not url:  # modo metadata:curseforge: CDN público de CurseForge (files/<id/1000>/<id%1000>/<archivo>)
         fid = m['update']['curseforge']['file-id']
-        url = f"https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{m['filename']}"
+        url = f"https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{urllib.parse.quote(m['filename'])}"
     files.append({'path': f"{os.path.dirname(f)}/{m['filename']}", 'url': url, 'algo': dl['hash-format'], 'hash': dl['hash']})
 # Jars del actualizador Java (actualizador/java/build/, lo genera build.sh); versiones y nombres en versiones.json
 vers = json.load(open('actualizador/java/versiones.json'))
