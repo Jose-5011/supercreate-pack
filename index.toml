@@ -166,6 +166,11 @@ hash = "7b93c5bccdde48fd52022ea2fa1dc9e3d08de2864e0744a4f3bcda17e6c0de8e"
 metafile = true
 
 [[files]]
+file = "mods/create-tick-control.pw.toml"
+hash = "57d4faee3ea68349b474c380d6c8210341a72572a9ab4a1aec0526e3a827fd4e"
+metafile = true
+
+[[files]]
 file = "mods/create.pw.toml"
 hash = "dcaf5f2e28db0b9a127d0167456832341045ddc9aec058c3d9fcf53f618d2404"
 metafile = true
@@ -452,7 +457,7 @@ metafile = true
 
 [[files]]
 file = "mods/supercreate-aire-toxico.pw.toml"
-hash = "f73922373bc7a0e2fb0ebfd09c25b0fc30828e22d1554982d51ea7852791aaf2"
+hash = "e5ee2cd46de1e9c9e2b9b22a51fd92f8a6104e70c7222d417ee02a6696ee92a2"
 metafile = true
 
 [[files]]

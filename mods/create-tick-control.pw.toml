@@ -1,0 +1,13 @@
+name = "Create : Tick Control"
+filename = "createtickcontroller-1.21.1-1.7.21.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1fba77b4135edb6dce365781c93b14f120fdcf9f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10053530
+project-id = 1418208
