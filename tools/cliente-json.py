@@ -13,7 +13,10 @@ for f in sorted(glob.glob('*/*.pw.toml')):
     if not url:  # modo metadata:curseforge: CDN público de CurseForge (files/<id/1000>/<id%1000>/<archivo>)
         fid = m['update']['curseforge']['file-id']
         url = f"https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{urllib.parse.quote(m['filename'])}"
-    files.append({'path': f"{os.path.dirname(f)}/{m['filename']}", 'url': url, 'algo': dl['hash-format'], 'hash': dl['hash']})
+    e = {'path': f"{os.path.dirname(f)}/{m['filename']}", 'url': url, 'algo': dl['hash-format'], 'hash': dl['hash']}
+    if m.get('option', {}).get('optional'):  # el jugador lo puede apagar desde la pantalla del mod (Mods > SuperCreate > Config)
+        e.update(opcional=os.path.basename(f)[:-len('.pw.toml')], nombre=m['name'], nota=m['option'].get('description', ''))
+    files.append(e)
 # Ajustes por defecto (preserve = true en index.toml): el actualizador los pone solo si faltan
 REPO_RAW = 'https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/'
 for e in tomllib.load(open('index.toml', 'rb'))['files']:

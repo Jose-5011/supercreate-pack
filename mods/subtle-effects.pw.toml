@@ -11,3 +11,8 @@ hash = "cdd70d36cd2837cf97b61c276b085d1517e3a4c04e495aa0da7f48af989900853f6e8ac2
 [update.modrinth]
 mod-id = "4q8UOK1d"
 version = "1Cj3QYAu"
+
+[option]
+optional = true
+default = true
+description = "Luciérnagas, polvo, chispas y otros detalles."

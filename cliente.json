@@ -1,11 +1,11 @@
 {
- "version": "1.5.3",
+ "version": "1.5.4",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "nucleo": {
-  "version": "1.2.0",
-  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.2.0/nucleo.jar",
-  "sha256": "601fadf3b4c9773e08da20b8bb34ab561c15e473f4fd07f3c0536870028f5d71"
+  "version": "1.3.0",
+  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.3.0/nucleo.jar",
+  "sha256": "1ad37a1e389462cbff189a407bd9d9b60c48923cf59051af30e535864a3cb61f"
  },
  "lanzadera": {
   "version": "1.1.0",
@@ -17,13 +17,19 @@
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
    "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/GJTnQGfe/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
    "algo": "sha512",
-   "hash": "541d39edf2781676d9777e3c4a18f179f0b0c04f3ea10d279154996b165e02ae5431100f74f95125ba6df2d7f78aacb9353a02e0c2a436b878e7393788cb0a6b"
+   "hash": "541d39edf2781676d9777e3c4a18f179f0b0c04f3ea10d279154996b165e02ae5431100f74f95125ba6df2d7f78aacb9353a02e0c2a436b878e7393788cb0a6b",
+   "opcional": "3dskinlayers",
+   "nombre": "3D Skin Layers",
+   "nota": "Skins de jugadores en 3D."
   },
   {
    "path": "mods/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
    "url": "https://cdn.modrinth.com/data/fM515JnW/versions/WGalCQAo/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
    "algo": "sha512",
-   "hash": "1e615137f1e4d4e2cd0f366560922304f6d96ce7a73e9e55bae2572a1f03916efccc633b249026826471162d498a2eecba10b712f20ecfd540cb818915d8e227"
+   "hash": "1e615137f1e4d4e2cd0f366560922304f6d96ce7a73e9e55bae2572a1f03916efccc633b249026826471162d498a2eecba10b712f20ecfd540cb818915d8e227",
+   "opcional": "ambientsounds",
+   "nombre": "AmbientSounds",
+   "nota": "Sonidos de ambiente por bioma."
   },
   {
    "path": "mods/amendments-1.21-2.3.5-neoforge.jar",
@@ -263,7 +269,10 @@
    "path": "mods/DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar",
    "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/NDESCE0g/DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar",
    "algo": "sha512",
-   "hash": "e2b075a4f5279c15bd221ec4ed146b62e1c71977af653706a6891dddd3644864779603cafda6f93be97ec9d7e274b6dcc224e5b0a9ba8774b55ad0ae58e281a6"
+   "hash": "e2b075a4f5279c15bd221ec4ed146b62e1c71977af653706a6891dddd3644864779603cafda6f93be97ec9d7e274b6dcc224e5b0a9ba8774b55ad0ae58e281a6",
+   "opcional": "distanthorizons",
+   "nombre": "Distant Horizons",
+   "nota": "Terreno lejano. Es lo que más pesa."
   },
   {
    "path": "mods/dragonlib-3.1.0-beta.2+mc1.21.1-neoforge.jar",
@@ -353,7 +362,10 @@
    "path": "mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
    "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
    "algo": "sha512",
-   "hash": "33fddb430e16222902eac75b8b3d57c381b0f3cc729f3b56c4628df12ca108f23a0b11e2feb167923d6d14d1fc7e8ee1a977ec421b19d1951bdca74c4092b9c5"
+   "hash": "33fddb430e16222902eac75b8b3d57c381b0f3cc729f3b56c4628df12ca108f23a0b11e2feb167923d6d14d1fc7e8ee1a977ec421b19d1951bdca74c4092b9c5",
+   "opcional": "iris",
+   "nombre": "Iris Shaders",
+   "nota": "Shaders. Sin esto no se pueden usar shaders."
   },
   {
    "path": "mods/Jade-1.21.1-NeoForge-15.10.6.jar",
@@ -377,7 +389,10 @@
    "path": "mods/lambdynamiclights-4.8.11+1.21.1.jar",
    "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/ksaGCvSu/lambdynamiclights-4.8.11%2B1.21.1.jar",
    "algo": "sha512",
-   "hash": "0286076e8b2922dfbe90cd4544a0d16e6d07d7249c732a37479ea4281e9cf96c86dd2e1ce5261489bd5553ceba33044bc550a04b9eb582645eb97f15c9c6a64c"
+   "hash": "0286076e8b2922dfbe90cd4544a0d16e6d07d7249c732a37479ea4281e9cf96c86dd2e1ce5261489bd5553ceba33044bc550a04b9eb582645eb97f15c9c6a64c",
+   "opcional": "lambdynamiclights",
+   "nombre": "LambDynamicLights - Dynamic Lights",
+   "nota": "La antorcha en la mano ilumina."
   },
   {
    "path": "mods/lithium-neoforge-0.15.4+mc1.21.1.jar",
@@ -473,13 +488,19 @@
    "path": "mods/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar",
    "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/f9RkhlA0/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar",
    "algo": "sha512",
-   "hash": "0d0a2080c14a513962e9183aae028649b0d40514881481735141d7e137a3e9d5751f6c5468ace369bde09f81c15c06f76e3f8f5785f8c783fce2c26a4f3c4fbf"
+   "hash": "0d0a2080c14a513962e9183aae028649b0d40514881481735141d7e137a3e9d5751f6c5468ace369bde09f81c15c06f76e3f8f5785f8c783fce2c26a4f3c4fbf",
+   "opcional": "not-enough-animations",
+   "nombre": "Not Enough Animations",
+   "nota": "Animaciones extra en primera persona."
   },
   {
    "path": "mods/particlerain-4.0.4+1.21.1-neoforge.jar",
    "url": "https://cdn.modrinth.com/data/nrikgvxm/versions/DW2m22Qi/particlerain-4.0.4%2B1.21.1-neoforge.jar",
    "algo": "sha512",
-   "hash": "0e3ba8f5f83904ff8979d8d69f8e5be0eef340b6d1e326762ec9ab933c088ab63ef3b88117dc1023000ade11e9ad23d84390e3840b08519bb20638c131b08151"
+   "hash": "0e3ba8f5f83904ff8979d8d69f8e5be0eef340b6d1e326762ec9ab933c088ab63ef3b88117dc1023000ade11e9ad23d84390e3840b08519bb20638c131b08151",
+   "opcional": "particle-rain",
+   "nombre": "Particle Rain",
+   "nota": "Lluvia y nieve con partículas."
   },
   {
    "path": "mods/puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
@@ -527,7 +548,10 @@
    "path": "mods/sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
    "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/85fA7L1W/sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
    "algo": "sha512",
-   "hash": "958747dc1914536e357512dd2f0b926f2ee936dace3f9a43a0e8eb51ae6f35b9c7359529ee48d2ac50d190b02b617d94d22eced202ecd3056494c71a4958b14b"
+   "hash": "958747dc1914536e357512dd2f0b926f2ee936dace3f9a43a0e8eb51ae6f35b9c7359529ee48d2ac50d190b02b617d94d22eced202ecd3056494c71a4958b14b",
+   "opcional": "sound-physics-remastered",
+   "nombre": "Sound Physics Remastered",
+   "nota": "Eco y reverberación realista. Pesa en el procesador."
   },
   {
    "path": "mods/spark-1.10.124-neoforge.jar",
@@ -539,13 +563,16 @@
    "path": "mods/SubtleEffects-neoforge-1.21.1-1.15.3.jar",
    "url": "https://cdn.modrinth.com/data/4q8UOK1d/versions/1Cj3QYAu/SubtleEffects-neoforge-1.21.1-1.15.3.jar",
    "algo": "sha512",
-   "hash": "cdd70d36cd2837cf97b61c276b085d1517e3a4c04e495aa0da7f48af989900853f6e8ac248351d78b062bd08be7cbabc0826299e5d3afa44d94f38dc4cb83b53"
+   "hash": "cdd70d36cd2837cf97b61c276b085d1517e3a4c04e495aa0da7f48af989900853f6e8ac248351d78b062bd08be7cbabc0826299e5d3afa44d94f38dc4cb83b53",
+   "opcional": "subtle-effects",
+   "nombre": "Subtle Effects",
+   "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.3.1.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.3.1/supercreate-1.3.1.jar",
+   "path": "mods/supercreate-1.3.2.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.3.2/supercreate-1.3.2.jar",
    "algo": "sha256",
-   "hash": "284c449f4989f61cc014906d56d2a5cdee30e44d2c3fcfcb543a7925203fec89"
+   "hash": "b8c238bec1ca693f4245acb4737371044b958940c5ab7eb8630dc33ddab6a8ad"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",

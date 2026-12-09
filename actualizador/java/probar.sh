@@ -168,6 +168,24 @@ chk "cambio del jugador respetado" 'grep -q "renderDistance:20" $G13/options.txt
 manifiesto $T/cliente.json a; out=$(correr $G13)
 chk "sacarlo del pack no lo borra" '[ -f $G13/options.txt ] && [ -f $G13/config/DH/dh.toml ]'
 
+echo "== Caso 14: mods opcionales apagados por el jugador"
+opc() { python3 -I -c "import json,sys;j=json.load(open(sys.argv[1]));[f.update(opcional='bmod') for f in j['files'] if f['path']=='mods/b.jar'];json.dump(j,open(sys.argv[1],'w'))" $T/cliente.json; }
+NUC=1; manifiesto $T/cliente.json a b; opc
+G14=$T/g14; out=$(correr $G14)
+chk "b instalado encendido" '[ -f $G14/mods/b.jar ]'
+mkdir -p $G14/config; echo bmod > $G14/config/supercreate-mods-apagados.txt
+n0=$(grep -c "bajado" $G14/.supercreate/actualizador.log)
+out=$(correr $G14)
+chk "b apagado (.disabled) y el juego no lo ve" '[ ! -e $G14/mods/b.jar ] && [ -f $G14/mods/b.jar.disabled ] && ! [[ $out =~ b\.jar($|[[:space:]]) ]]'
+out=$(correr $G14)
+chk "apagado no se vuelve a bajar" '[ $(grep -c "bajado" $G14/.supercreate/actualizador.log) = $n0 ] && [ ! -e $G14/mods/b.jar ]'
+: > $G14/config/supercreate-mods-apagados.txt
+out=$(correr $G14)
+chk "encendido reusa el jar sin bajar" '[ -f $G14/mods/b.jar ] && [ ! -e $G14/mods/b.jar.disabled ] && [ $(grep -c "bajado" $G14/.supercreate/actualizador.log) = $n0 ]'
+echo bmod > $G14/config/supercreate-mods-apagados.txt; out=$(correr $G14)
+manifiesto $T/cliente.json a; out=$(correr $G14)
+chk "si sale del pack se borra también apagado" '[ ! -e $G14/mods/b.jar.disabled ] && [ ! -e $G14/mods/b.jar ]'
+
 echo "== Extra: soloRevisar sobre el cliente.json real de GitHub"
 out=$($JAVA -Djava.awt.headless=true -Dsupercreate.pruebas=true -Dsupercreate.soloRevisar=true -javaagent:$B/supercreate-actualizador.jar -cp $T/clases Falso --gameDir $T/real 2>&1)
 echo "  $out" | head -3

@@ -11,3 +11,8 @@ hash = "958747dc1914536e357512dd2f0b926f2ee936dace3f9a43a0e8eb51ae6f35b9c7359529
 [update.modrinth]
 mod-id = "qyVF9oeo"
 version = "85fA7L1W"
+
+[option]
+optional = true
+default = true
+description = "Eco y reverberación realista. Pesa en el procesador."

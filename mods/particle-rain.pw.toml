@@ -11,3 +11,8 @@ hash = "0e3ba8f5f83904ff8979d8d69f8e5be0eef340b6d1e326762ec9ab933c088ab63ef3b881
 [update.modrinth]
 mod-id = "nrikgvxm"
 version = "DW2m22Qi"
+
+[option]
+optional = true
+default = true
+description = "Lluvia y nieve con partículas."

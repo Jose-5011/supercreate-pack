@@ -19,6 +19,7 @@ public final class Nucleo {
     static final Pattern RUTA = Pattern.compile("(mods|resourcepacks|shaderpacks)/(?!\\.\\.?$)[^/\\\\]+");
     /** Ajustes por defecto ("preservar"): se ponen solo si faltan y nunca se pisan ni se borran, para respetar lo que el jugador cambie. */
     static final Pattern INICIAL = Pattern.compile("options\\.txt|config(/(?!\\.\\.?(/|$))[A-Za-z0-9_. +-]+)+");
+    static final String APAGADOS = "config/supercreate-mods-apagados.txt"; // lo escribe la pantalla del mod: un id de mod opcional por línea
     static final String ESTADO = ".supercreate-actualizador.json";
     static final boolean PRUEBAS = Boolean.getBoolean("supercreate.pruebas");
     static final long SIN_AVANCE_S = Long.getLong("supercreate.sinAvanceSeg", 60); // un archivo que no avanza en este tiempo se cancela (ajustable solo para pruebas)
@@ -82,10 +83,23 @@ public final class Nucleo {
             }
         }
 
+        Set<String> apagados = new HashSet<>();
+        try { for (String l : Files.readAllLines(dir.resolve(APAGADOS))) if (!l.isBlank()) apagados.add(l.strip()); } catch (IOException sinArchivo) { }
+
         List<Map<String, String>> pendientes = new ArrayList<>();
         for (Map<String, String> f : quiero.values()) {
             Path dst = dir.resolve(f.get("path"));
+            Path off = dir.resolve(f.get("path") + ".disabled"); // FML solo carga *.jar
+            if (f.get("opcional") != null && apagados.contains(f.get("opcional"))) { // apagado por el jugador: se guarda sin cargarlo, nunca se baja
+                try { if (Files.exists(dst)) { Files.move(dst, off, StandardCopyOption.REPLACE_EXISTING); log("apagado " + f.get("path")); } }
+                catch (Throwable e) { log("no pude apagar " + f.get("path") + ": " + e); }
+                continue;
+            }
             try {
+                if (!Files.exists(dst) && Files.exists(off)) { // se volvió a encender: reusar el jar guardado si sigue siendo el bueno
+                    if (hash(off, f.get("algo")).equalsIgnoreCase(f.get("hash"))) { Files.move(off, dst); log("encendido " + f.get("path")); }
+                    else Files.delete(off);
+                }
                 if (!Files.exists(dst) || !hash(dst, f.get("algo")).equalsIgnoreCase(f.get("hash"))) pendientes.add(f);
             } catch (Throwable e) { // no se pudo leer (¿bloqueado?): se intenta bajar de nuevo
                 log("no pude revisar " + f.get("path") + ": " + e);
@@ -100,7 +114,7 @@ public final class Nucleo {
             for (String p : viejos) {
                 if (quiero.containsKey(p) || !RUTA.matcher(p).matches()) continue;
                 try {
-                    if (Files.deleteIfExists(dir.resolve(p))) { log("quitado " + p); quitados++; }
+                    if (Files.deleteIfExists(dir.resolve(p)) | Files.deleteIfExists(dir.resolve(p + ".disabled"))) { log("quitado " + p); quitados++; }
                 } catch (Throwable e) { log("no pude quitar " + p + ": " + e); }
             }
         } else { // primera vez: jars ajenos
@@ -161,7 +175,7 @@ public final class Nucleo {
         try {
             StringBuilder sb = new StringBuilder("{\"version\":\"" + esc(version) + "\",\"files\":[");
             String sep = "";
-            for (String p : new TreeSet<>(quiero.keySet())) if (Files.exists(dir.resolve(p))) { sb.append(sep).append('"').append(esc(p)).append('"'); sep = ","; }
+            for (String p : new TreeSet<>(quiero.keySet())) if (Files.exists(dir.resolve(p)) || Files.exists(dir.resolve(p + ".disabled"))) { sb.append(sep).append('"').append(esc(p)).append('"'); sep = ","; }
             Files.writeString(estado, sb.append("]}").toString());
         } catch (Throwable e) { log("no pude guardar el estado: " + e); }
 

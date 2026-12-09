@@ -11,3 +11,8 @@ hash = "33fddb430e16222902eac75b8b3d57c381b0f3cc729f3b56c4628df12ca108f23a0b11e2
 [update.modrinth]
 mod-id = "YL57xq9U"
 version = "KduFYu4t"
+
+[option]
+optional = true
+default = true
+description = "Shaders. Sin esto no se pueden usar shaders."

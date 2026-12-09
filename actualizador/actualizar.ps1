@@ -77,6 +77,8 @@ $statePath = Join-Path $dir $StateName
 $old = if (Test-Path $statePath) { @((Get-Content $statePath -Raw -Encoding UTF8 | ConvertFrom-Json).files) } else { $null }
 $want = @{}
 $new = 0; $fail = @()
+$offList = Join-Path $dir 'config/supercreate-mods-apagados.txt'  # mods opcionales que el jugador apagó desde el juego
+$apagados = if (Test-Path $offList) { @(Get-Content $offList -Encoding UTF8 | ForEach-Object { $_.Trim() } | Where-Object { $_ }) } else { @() }
 foreach ($f in $pack.files) {
     $dst = Join-Path $dir $f.path
     if ($f.preservar) {  # ajuste por defecto: solo si falta; nunca se pisa ni se borra
@@ -84,6 +86,11 @@ foreach ($f in $pack.files) {
     } else {
         if ($f.path -notmatch '^(mods|resourcepacks|shaderpacks)/[^/\\]+$') { continue }  # nunca escribir fuera de esas carpetas
         $want[$f.path] = $true
+        if ($f.opcional -and $apagados -contains $f.opcional) {  # apagado: se guarda como .disabled y no se baja
+            if (Test-Path $dst) { Move-Item -Force $dst "$dst.disabled" }
+            continue
+        }
+        if (-not (Test-Path $dst) -and (Test-Path "$dst.disabled")) { Move-Item "$dst.disabled" $dst }  # encendido de nuevo: si el hash no cuadra se rebaja abajo
         if ((Test-Path $dst) -and (Get-FileHash $dst -Algorithm $f.algo).Hash -eq $f.hash) { continue }
     }
     Write-Host "  bajando $($f.path)"
@@ -102,7 +109,7 @@ foreach ($f in $pack.files) {
 # Quitar lo que ya no está en el pack
 $gone = @()
 if ($null -ne $old) {
-    $gone = @($old | Where-Object { -not $want[$_] -and $_ -match '^(mods|resourcepacks|shaderpacks)/[^/\\]+$' -and (Test-Path (Join-Path $dir $_)) })
+    $gone = @($old | Where-Object { -not $want[$_] -and $_ -match '^(mods|resourcepacks|shaderpacks)/[^/\\]+$' -and ((Test-Path (Join-Path $dir $_)) -or (Test-Path (Join-Path $dir "$_.disabled"))) })
 } else {
     # Primera vez: puede haber jars de un zip viejo que chocan (p. ej. otro Sodium). Se pregunta antes de borrar.
     $extra = @(Get-ChildItem (Join-Path $dir 'mods') -Filter *.jar -ErrorAction SilentlyContinue | ForEach-Object { "mods/$($_.Name)" } | Where-Object { -not $want[$_] })
@@ -112,10 +119,10 @@ if ($null -ne $old) {
         if ((Read-Host '¿Los borro? Si es un perfil solo para SuperCreate, di S (S/N)') -match '^[sS]') { $gone = $extra }
     }
 }
-foreach ($p in $gone) { Remove-Item -Force (Join-Path $dir $p); Write-Host "  quitado $p" }
+foreach ($p in $gone) { Remove-Item -Force (Join-Path $dir $p) -ErrorAction SilentlyContinue; Remove-Item -Force (Join-Path $dir "$p.disabled") -ErrorAction SilentlyContinue; Write-Host "  quitado $p" }
 
 # Guardar qué instalamos (solo lo que de verdad quedó bien)
-$ok = @($want.Keys | Where-Object { Test-Path (Join-Path $dir $_) } | Sort-Object)
+$ok = @($want.Keys | Where-Object { (Test-Path (Join-Path $dir $_)) -or (Test-Path (Join-Path $dir "$_.disabled")) } | Sort-Object)
 @{ version = $pack.version; files = $ok } | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
 
 Write-Host ""
