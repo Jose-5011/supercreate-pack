@@ -151,6 +151,23 @@ out=$(correr $G12)
 chk "nucleo-1 alterado se descarta" '[[ $out == *"JUEGO ARRANCÓ"* ]] && log $G12 | grep -q "descarto nucleo-1.jar"'
 mv $T/web/nucleo-2.jar.bak $T/web/nucleo-2.jar
 
+echo "== Caso 13: ajustes iniciales (preservar) solo si faltan, nunca se pisan ni borran"
+echo "renderDistance:8" > $T/web/op.txt; mkdir -p $T/web/c; echo "x=1" > $T/web/c/dh.toml
+pre() { echo "{\"path\":\"$1\",\"url\":\"file://$2\",\"algo\":\"sha256\",\"hash\":\"$(sha $2)\",\"preservar\":true}"; }
+NUC=1; manifiesto $T/cliente.json a
+python3 -I - $T/cliente.json "$(pre options.txt $T/web/op.txt)" "$(pre config/DH/dh.toml $T/web/c/dh.toml)" "$(pre ../fuera.txt $T/web/op.txt)" "$(pre config/../../fuera2.txt $T/web/op.txt)" <<'P'
+import json,sys; j=json.load(open(sys.argv[1])); j['files']+= [json.loads(x) for x in sys.argv[2:]]; json.dump(j,open(sys.argv[1],'w'))
+P
+G13=$T/g13; out=$(correr $G13)
+chk "options.txt y config puestos" '[ -f $G13/options.txt ] && [ -f $G13/config/DH/dh.toml ] && [[ $out == *"JUEGO ARRANCÓ"* ]]'
+chk "rutas con .. ignoradas" '[ ! -e $T/fuera.txt ] && [ ! -e $T/fuera2.txt ] && [ ! -e $G13/../fuera.txt ]'
+chk "no van al estado" '! grep -q "options.txt" $G13/.supercreate-actualizador.json'
+echo "renderDistance:20" > $G13/options.txt
+out=$(correr $G13)
+chk "cambio del jugador respetado" 'grep -q "renderDistance:20" $G13/options.txt'
+manifiesto $T/cliente.json a; out=$(correr $G13)
+chk "sacarlo del pack no lo borra" '[ -f $G13/options.txt ] && [ -f $G13/config/DH/dh.toml ]'
+
 echo "== Extra: soloRevisar sobre el cliente.json real de GitHub"
 out=$($JAVA -Djava.awt.headless=true -Dsupercreate.pruebas=true -Dsupercreate.soloRevisar=true -javaagent:$B/supercreate-actualizador.jar -cp $T/clases Falso --gameDir $T/real 2>&1)
 echo "  $out" | head -3

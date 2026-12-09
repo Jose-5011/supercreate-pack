@@ -14,6 +14,12 @@ for f in sorted(glob.glob('*/*.pw.toml')):
         fid = m['update']['curseforge']['file-id']
         url = f"https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{urllib.parse.quote(m['filename'])}"
     files.append({'path': f"{os.path.dirname(f)}/{m['filename']}", 'url': url, 'algo': dl['hash-format'], 'hash': dl['hash']})
+# Ajustes por defecto (preserve = true en index.toml): el actualizador los pone solo si faltan
+REPO_RAW = 'https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/'
+for e in tomllib.load(open('index.toml', 'rb'))['files']:
+    if e.get('preserve') and not e.get('metafile'):
+        files.append({'path': e['file'], 'url': REPO_RAW + urllib.parse.quote(e['file']), 'algo': 'sha256',
+                      'hash': hashlib.sha256(open(e['file'], 'rb').read()).hexdigest(), 'preservar': True})
 # Jars del actualizador Java (actualizador/java/build/, lo genera build.sh); versiones y nombres en versiones.json
 vers = json.load(open('actualizador/java/versiones.json'))
 def asset(k):

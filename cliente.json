@@ -1,11 +1,11 @@
 {
- "version": "1.5.2",
+ "version": "1.5.3",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "nucleo": {
-  "version": "1.1.0",
-  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.1.0/nucleo.jar",
-  "sha256": "85069c0c7ae357b5576440a9e5c8248df7ee5241e7c9797e8ad832d31d6f74ce"
+  "version": "1.2.0",
+  "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v1.2.0/nucleo.jar",
+  "sha256": "601fadf3b4c9773e08da20b8bb34ab561c15e473f4fd07f3c0536870028f5d71"
  },
  "lanzadera": {
   "version": "1.1.0",
@@ -606,6 +606,27 @@
    "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
    "algo": "sha512",
    "hash": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e"
+  },
+  {
+   "path": "config/DistantHorizons.toml",
+   "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/DistantHorizons.toml",
+   "algo": "sha256",
+   "hash": "9bbdb927e16a757e8858b98fc74ca1d6530e34e7febfb27658c5dba3fd62ff85",
+   "preservar": true
+  },
+  {
+   "path": "config/Weather2/Particle.toml",
+   "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/Weather2/Particle.toml",
+   "algo": "sha256",
+   "hash": "08fddd0ccc6a009ee8720299caaa4db47fa56cb8b9348bbebec59b1da6467765",
+   "preservar": true
+  },
+  {
+   "path": "options.txt",
+   "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/options.txt",
+   "algo": "sha256",
+   "hash": "dd9a6f3f3c97366c7d27e0de5769905f75783353a040777ab67ab1412b20d90b",
+   "preservar": true
   }
  ]
 }

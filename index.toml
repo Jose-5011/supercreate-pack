@@ -1,6 +1,16 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/DistantHorizons.toml"
+hash = "9bbdb927e16a757e8858b98fc74ca1d6530e34e7febfb27658c5dba3fd62ff85"
+preserve = true
+
+[[files]]
+file = "config/Weather2/Particle.toml"
+hash = "08fddd0ccc6a009ee8720299caaa4db47fa56cb8b9348bbebec59b1da6467765"
+preserve = true
+
+[[files]]
 file = "mods/3dskinlayers.pw.toml"
 hash = "2dc498bd8a43a8e02fc9d08fe5846ac17f6eabbecbf38ae39aa7b1f23fe100b0"
 metafile = true
@@ -514,6 +524,11 @@ metafile = true
 file = "mods/yungs-better-mineshafts.pw.toml"
 hash = "0cc13a86488cf89d2989edc1636fa63c7efa2fe819246d42af35113458d5ba5b"
 metafile = true
+
+[[files]]
+file = "options.txt"
+hash = "dd9a6f3f3c97366c7d27e0de5769905f75783353a040777ab67ab1412b20d90b"
+preserve = true
 
 [[files]]
 file = "resourcepacks/fresh-animations.pw.toml"

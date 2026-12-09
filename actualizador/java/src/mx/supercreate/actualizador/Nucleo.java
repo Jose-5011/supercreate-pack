@@ -13,10 +13,12 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.*;
 
-/** Núcleo: sincroniza mods/resourcepacks/shaderpacks con cliente.json (misma lógica que actualizar.ps1) y muestra el progreso.
+/** Núcleo: sincroniza mods/resourcepacks/shaderpacks (y ajustes iniciales en config/ y options.txt) con cliente.json (misma lógica que actualizar.ps1) y muestra el progreso.
  *  Corre DENTRO del proceso del juego: aquí no se toca AWT/Swing jamás (ver Ventana). */
 public final class Nucleo {
     static final Pattern RUTA = Pattern.compile("(mods|resourcepacks|shaderpacks)/(?!\\.\\.?$)[^/\\\\]+");
+    /** Ajustes por defecto ("preservar"): se ponen solo si faltan y nunca se pisan ni se borran, para respetar lo que el jugador cambie. */
+    static final Pattern INICIAL = Pattern.compile("options\\.txt|config(/(?!\\.\\.?(/|$))[A-Za-z0-9_. +-]+)+");
     static final String ESTADO = ".supercreate-actualizador.json";
     static final boolean PRUEBAS = Boolean.getBoolean("supercreate.pruebas");
     static final long SIN_AVANCE_S = Long.getLong("supercreate.sinAvanceSeg", 60); // un archivo que no avanza en este tiempo se cancela (ajustable solo para pruebas)
@@ -59,9 +61,11 @@ public final class Nucleo {
         }
 
         Map<String, Map<String, String>> quiero = new LinkedHashMap<>();
+        List<Map<String, String>> iniciales = new ArrayList<>();
         for (Object o : (List<?>) pack.get("files")) {
             @SuppressWarnings("unchecked") Map<String, String> f = (Map<String, String>) o;
-            if (RUTA.matcher(f.get("path")).matches()) quiero.put(f.get("path"), f); // nunca escribir fuera de esas carpetas
+            if ("true".equals(f.get("preservar"))) { if (INICIAL.matcher(f.get("path")).matches()) iniciales.add(f); }
+            else if (RUTA.matcher(f.get("path")).matches()) quiero.put(f.get("path"), f); // nunca escribir fuera de esas carpetas
         }
 
         Path estado = dir.resolve(ESTADO);
@@ -88,6 +92,8 @@ public final class Nucleo {
                 pendientes.add(f);
             }
         }
+
+        for (Map<String, String> f : iniciales) if (!Files.exists(dir.resolve(f.get("path")))) pendientes.add(f);
 
         int quitados = 0;
         if (viejos != null) { // quitar solo lo que nosotros instalamos y ya no está en el pack

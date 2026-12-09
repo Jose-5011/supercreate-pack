@@ -78,10 +78,14 @@ $old = if (Test-Path $statePath) { @((Get-Content $statePath -Raw -Encoding UTF8
 $want = @{}
 $new = 0; $fail = @()
 foreach ($f in $pack.files) {
-    if ($f.path -notmatch '^(mods|resourcepacks|shaderpacks)/[^/\\]+$') { continue }  # nunca escribir fuera de esas carpetas
-    $want[$f.path] = $true
     $dst = Join-Path $dir $f.path
-    if ((Test-Path $dst) -and (Get-FileHash $dst -Algorithm $f.algo).Hash -eq $f.hash) { continue }
+    if ($f.preservar) {  # ajuste por defecto: solo si falta; nunca se pisa ni se borra
+        if ($f.path -notmatch '^(options\.txt|config(/(?!\.\.?(/|$))[A-Za-z0-9_. +-]+)+)$' -or (Test-Path $dst)) { continue }
+    } else {
+        if ($f.path -notmatch '^(mods|resourcepacks|shaderpacks)/[^/\\]+$') { continue }  # nunca escribir fuera de esas carpetas
+        $want[$f.path] = $true
+        if ((Test-Path $dst) -and (Get-FileHash $dst -Algorithm $f.algo).Hash -eq $f.hash) { continue }
+    }
     Write-Host "  bajando $($f.path)"
     New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
     try {
