@@ -1,5 +1,5 @@
 {
- "version": "1.5.9",
+ "version": "1.6.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "nucleo": {
@@ -66,24 +66,6 @@
    "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/b9HO7oBA/balm-neoforge-1.21.1-21.0.68.jar",
    "algo": "sha512",
    "hash": "a581c766b6a286e8534f7a5a18d12850e24f7665daa4a74c39bfb44c44cc93ba2b1e6f8ee3ef621040fde4436f17ab15a43741668eeee8f1b4774e0a99a0c760"
-  },
-  {
-   "path": "mods/cc_sable-neoforge-1.3.4.jar",
-   "url": "https://cdn.modrinth.com/data/OPNBxiZD/versions/j0UWQoMG/cc_sable-neoforge-1.3.4.jar",
-   "algo": "sha512",
-   "hash": "70e7e09c8a4a566fe8bd67a8d53069083e8285a15cb680412b415f5104b5be3ad3b623c9ccd99f165996933ef5d81aa1966633796d7439f562b6e35ae59af717"
-  },
-  {
-   "path": "mods/cc-tweaked-1.21.1-forge-1.122.0.jar",
-   "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/2jhB1Ii4/cc-tweaked-1.21.1-forge-1.122.0.jar",
-   "algo": "sha512",
-   "hash": "a111e0afd652843051017149517e8d3b24c17264a8484b50958a9ce108a83991c281e5080c7ae4ad56451b87eb16df52874bfef784ec8b4270d2c57e2d0b84e1"
-  },
-  {
-   "path": "mods/cccbridge-mc1.21.1-v1.7.3-neoforge.jar",
-   "url": "https://cdn.modrinth.com/data/fXt291FO/versions/MKK6cYI5/cccbridge-mc1.21.1-v1.7.3-neoforge.jar",
-   "algo": "sha512",
-   "hash": "bcface30c088371b080ad998a521968d921b814a5d293492e9c5f37ed29630610bbaeb18f3aeaa93d48b2f2c54cd2a21a62130cfab97ce52031218ad7f415a45"
   },
   {
    "path": "mods/chipped-neoforge-1.21.1-4.0.2.jar",
@@ -168,12 +150,6 @@
    "url": "https://cdn.modrinth.com/data/P26k79kP/versions/6kk7ruR3/aeroworks-1.5.0.jar",
    "algo": "sha512",
    "hash": "d79435aaf9c8d8697d1cb5a95b2189ab00ac1387dcbcdc0fbd701a25a22678eba2107e55b8da47bf0089282280ee2b3ff36418d9d7bda744b210d5fa5f4ca697"
-  },
-  {
-   "path": "mods/create_avionics-neoforge-1.21.1-0.7.0.jar",
-   "url": "https://cdn.modrinth.com/data/h4nsLvjf/versions/5ONoEedX/create_avionics-neoforge-1.21.1-0.7.0.jar",
-   "algo": "sha512",
-   "hash": "64723fe03ce3e2aaeb623bf7976c4ff088b43e1ed8730a4394489d3c77e952547b64a913929da489454e3c5bbd4925e76a3e71eeaf74f5fb933c3b81dd22dc04"
   },
   {
    "path": "mods/cbc_at_Neoforge_1.21.1_0.1.4c.jar",
@@ -749,10 +725,10 @@
    "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.4.1.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.4.1/supercreate-1.4.1.jar",
+   "path": "mods/supercreate-1.5.0.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.5.0/supercreate-1.5.0.jar",
    "algo": "sha256",
-   "hash": "2ebb857bc66b215cd7bb2f5c1a87b01a85b87d562d9556ccce9386fb331128b2"
+   "hash": "ceedcec8a86f4d156f513d6d38952d2f243d133b47954a756f5c6abe0e953bea"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",

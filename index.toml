@@ -56,21 +56,6 @@ hash = "a680f13dea4ffe89f04607877ea30ed670097500ca16ecbfaa72af8b4f547ea7"
 metafile = true
 
 [[files]]
-file = "mods/cc-sable.pw.toml"
-hash = "253a414e73f57c890ae5e03f49517191267b1bef0a89252ae1221748cd0de4f9"
-metafile = true
-
-[[files]]
-file = "mods/cc-tweaked.pw.toml"
-hash = "bef7f46e38b038b0ee236735061002f26eebc05da8ffabd14819cd9c31b312ec"
-metafile = true
-
-[[files]]
-file = "mods/cccbridge.pw.toml"
-hash = "0194091946d249681e33dd32a927122e844d4093c2f14165f2f99f92e028af11"
-metafile = true
-
-[[files]]
 file = "mods/chipped.pw.toml"
 hash = "24c6c3fe917ffbcef04e788dec3e003d0ed03433bc00f9cf4f23fe9b85636aa7"
 metafile = true
@@ -143,11 +128,6 @@ metafile = true
 [[files]]
 file = "mods/create-aeroworks.pw.toml"
 hash = "210419599e24212d879f58d0b3bacb74dec6d64703f49f1c547440bf7705e942"
-metafile = true
-
-[[files]]
-file = "mods/create-avionics.pw.toml"
-hash = "fd81f1cbb5764f7192ec97ddd6c24104cfd986627be8b862641ce2df92bac232"
 metafile = true
 
 [[files]]
@@ -622,7 +602,7 @@ metafile = true
 
 [[files]]
 file = "mods/supercreate-aire-toxico.pw.toml"
-hash = "8adfd01cf3f48973fad6d29a39a08c5f3f08d13c1bb1a773b2fe97635bd840af"
+hash = "8a97503a306601638c23656cbab202437c715df9b88dadbc6d97f8a23c20fd5f"
 metafile = true
 
 [[files]]
