@@ -1,0 +1,13 @@
+name = "Dashpanels"
+filename = "dashpanels-2.1+neoforge1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/8592/505/dashpanels-2.1%2Bneoforge1.21.1.jar"
+hash-format = "sha1"
+hash = "2d8b1f07b0ef3f24610324ec3e594edf356b8f36"
+
+[update]
+[update.curseforge]
+file-id = 8592505
+project-id = 1585610

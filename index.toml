@@ -301,6 +301,11 @@ hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
 metafile = true
 
 [[files]]
+file = "mods/dashpanels.pw.toml"
+hash = "5b44ee13ef5b2d1c20c2f8c21eabb81cff42a987a4d2a034a3efff84b9f3b278"
+metafile = true
+
+[[files]]
 file = "mods/diagonal-fences.pw.toml"
 hash = "632743d54d410c8b78fb92c94d8f3bb6a7a3faed45171f91e554877f94f82163"
 metafile = true
@@ -428,6 +433,11 @@ metafile = true
 [[files]]
 file = "mods/lambdynamiclights.pw.toml"
 hash = "dba4e6c8f9f6dffdd3a14e452d5b41aa7733c8cbb2b6ee389daad82e8fdb2ada"
+metafile = true
+
+[[files]]
+file = "mods/let-it-walk.pw.toml"
+hash = "edc7169ba0b216405142091e882eb125264dfc4d837ffd12ba5d6cf518a2eb85"
 metafile = true
 
 [[files]]
