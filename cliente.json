@@ -1,5 +1,5 @@
 {
- "version": "1.6.1",
+ "version": "1.6.2",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "nucleo": {
@@ -168,6 +168,18 @@
    "url": "https://cdn.modrinth.com/data/btq68HMO/versions/qZxkZR8W/create-central-kitchen-2.6.2b.jar",
    "algo": "sha512",
    "hash": "d4d0a383b5288a7272392ae475d67bc947cd019bc627612bd01992f5ecd702bda078fe75302b83c9619eb26a754195e9ef5f2212cb200eef802bb7d49c255358"
+  },
+  {
+   "path": "mods/create-cobblestone-deepslate-generators-1.4.6-neoforge+1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/F2XXc3ws/versions/GBDR4YSy/create-cobblestone-deepslate-generators-1.4.6-neoforge%2B1.21.1.jar",
+   "algo": "sha512",
+   "hash": "08277212127fae7a3c4d2ad05876d999b88838d3c7118aa37520b9f3ad1195d2c0d41e20743778bd7d31f7824d51c2f020946863d391840c7e7683871e41b221"
+  },
+  {
+   "path": "mods/createcobblestone-1.5.1+neoforge-1.21.1-160.jar",
+   "url": "https://cdn.modrinth.com/data/ihpnEd80/versions/yJiZnWZD/createcobblestone-1.5.1%2Bneoforge-1.21.1-160.jar",
+   "algo": "sha512",
+   "hash": "86e87569446e78ac6bd73a8911e7ccbb3c8e97dfcdf1fc5842fc3c90d77f88c0023a207321e6e476d9053e23c7bcc7e47f080269973ee4d34de886f1c31cb853"
   },
   {
    "path": "mods/create_connected-1.3.4-mc1.21.1.jar",
