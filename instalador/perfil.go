@@ -5,6 +5,8 @@ package main
 import (
 	"archive/zip"
 	"bytes"
+	_ "embed"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -16,6 +18,12 @@ import (
 )
 
 const jarNombre = "supercreate-actualizador.jar"
+
+//go:embed arte/icono-128.png
+var iconoPNG []byte
+
+// Icono del perfil en el launcher oficial (acepta un PNG en data URI, como hace el propio instalador de NeoForge).
+var iconoPerfil = "data:image/png;base64," + base64.StdEncoding.EncodeToString(iconoPNG)
 
 // RAM total (GB) -> memoria para el juego: mínimo 4 GB (el pack con Create/Sable no cabe en menos), 6 con 12 GB o más.
 func memoriaGB(ram int) int {
@@ -184,9 +192,39 @@ func aplicarPerfil(raiz map[string]any, gameDir, neoforge, jvm string, ahora tim
 	p["type"] = "custom"
 	p["lastVersionId"] = "neoforge-" + neoforge
 	p["gameDir"] = gameDir
-	p["icon"] = "Furnace"
+	p["icon"] = iconoPerfil
 	p["javaArgs"] = jvm
 	p["lastUsed"] = iso
+}
+
+// Claves que deja el instalador de NeoForge (name, type, lastVersionId, icon) más las que el launcher agrega solo al abrirse.
+var clavesPerfilNeoForge = map[string]bool{"name": true, "type": true, "lastVersionId": true, "icon": true, "created": true, "lastUsed": true}
+
+// quitarPerfilNeoForge borra el perfil "NeoForge" que agrega el instalador de NeoForge, para que en el launcher solo se vea
+// SuperCreate. Solo lo borra si está tal cual lo deja ese instalador (clave y nombre "NeoForge", tipo custom, versión
+// neoforge-<ver>, sin carpeta, argumentos ni nada propio); si el jugador lo personalizó, lo deja y devuelve un aviso.
+// Los perfiles del jugador (claves aleatorias que crea el launcher) nunca se tocan.
+func quitarPerfilNeoForge(raiz map[string]any, ver string) (quitado bool, aviso string) {
+	perfiles, _ := raiz["profiles"].(map[string]any)
+	for k, v := range perfiles {
+		if !strings.EqualFold(k, "neoforge") {
+			continue
+		}
+		p, _ := v.(map[string]any)
+		if p == nil || p["lastVersionId"] != "neoforge-"+ver {
+			continue // otra versión de NeoForge: no es el que acaba de dejar el instalador
+		}
+		intacto := k == "NeoForge" && p["name"] == "NeoForge" && p["type"] == "custom"
+		for c := range p {
+			intacto = intacto && clavesPerfilNeoForge[c]
+		}
+		if !intacto {
+			return false, "Dejé tu perfil \"" + k + "\" del launcher porque tiene cambios tuyos (carpeta, argumentos o nombre); puedes borrarlo a mano si no lo usas."
+		}
+		delete(perfiles, k)
+		return true, ""
+	}
+	return false, ""
 }
 
 func argsJVM(gb int, agente string) string {

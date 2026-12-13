@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3136"/><stop offset="1" stop-color="#14171a"/></linearGradient>
+<linearGradient id="marco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2B866"/><stop offset="0.5" stop-color="#8A5F22"/><stop offset="1" stop-color="#C8963E"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#9BE15D" stop-opacity="0.55"/><stop offset="1" stop-color="#9BE15D" stop-opacity="0"/></radialGradient>
+<linearGradient id="humo" gradientUnits="userSpaceOnUse" x1="300" y1="40" x2="380" y2="300"><stop offset="0" stop-color="#E4FFB8"/><stop offset="0.45" stop-color="#9BE15D"/><stop offset="1" stop-color="#4E8F26"/></linearGradient>
+<linearGradient id="laton" gradientUnits="userSpaceOnUse" x1="80" y1="140" x2="360" y2="470"><stop offset="0" stop-color="#FFE09A"/><stop offset="0.35" stop-color="#D9A64A"/><stop offset="0.7" stop-color="#B07E30"/><stop offset="1" stop-color="#6E4A18"/></linearGradient>
+<linearGradient id="latonInv" gradientUnits="userSpaceOnUse" x1="120" y1="190" x2="320" y2="420"><stop offset="0" stop-color="#7A531C"/><stop offset="1" stop-color="#E8BC66"/></linearGradient>
+<linearGradient id="cobre" gradientUnits="userSpaceOnUse" x1="150" y1="230" x2="290" y2="380"><stop offset="0" stop-color="#F0A56A"/><stop offset="0.5" stop-color="#B87333"/><stop offset="1" stop-color="#6E3E18"/></linearGradient>
+<radialGradient id="nucleo" cx="0.5" cy="0.5" r="0.5" fx="0.38" fy="0.36"><stop offset="0" stop-color="#F4FFD8"/><stop offset="0.35" stop-color="#B8F27A"/><stop offset="0.8" stop-color="#6FB83A"/><stop offset="1" stop-color="#2F5E14"/></radialGradient>
+<linearGradient id="cobre2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2AE78"/><stop offset="0.45" stop-color="#B87333"/><stop offset="1" stop-color="#5E3312"/></linearGradient>
+</defs>
+<rect x="12" y="12" width="488" height="488" rx="104" ry="104" fill="url(#marco)"/>
+<rect x="24" y="24" width="464" height="464" rx="94" ry="94" fill="url(#fondo)"/>
+<circle cx="300" cy="230" r="230" fill="url(#halo)"/>
+<circle cx="298" cy="218" r="58" fill="#0c1608"/>
+<circle cx="340" cy="180" r="68" fill="#0c1608"/>
+<circle cx="392" cy="128" r="80" fill="#0c1608"/>
+<circle cx="432" cy="195" r="58" fill="#0c1608"/>
+<circle cx="360" cy="232" r="60" fill="#0c1608"/>
+<circle cx="440" cy="70" r="32" fill="#0c1608"/>
+<circle cx="298" cy="218" r="44" fill="url(#humo)"/>
+<circle cx="340" cy="180" r="54" fill="url(#humo)"/>
+<circle cx="392" cy="128" r="66" fill="url(#humo)"/>
+<circle cx="432" cy="195" r="44" fill="url(#humo)"/>
+<circle cx="360" cy="232" r="46" fill="url(#humo)"/>
+<circle cx="440" cy="70" r="18" fill="url(#humo)"/>
+<circle cx="378" cy="100" r="22" fill="#F2FFD6" fill-opacity="0.35"/>
+<circle cx="326" cy="160" r="16" fill="#F2FFD6" fill-opacity="0.35"/>
+<circle cx="422" cy="178" r="12" fill="#F2FFD6" fill-opacity="0.35"/>
+<path d="M390.8 343 L395.6 326.1 L413.9 329.3 L412.6 346.9 L427.7 355.6 L442.3 345.7 L454.2 359.9 L441.9 372.5 L447.9 388.9 L465.4 390.7 L465.4 409.3 L447.9 411.1 L441.9 427.5 L454.2 440.1 L442.3 454.3 L427.7 444.4 L412.6 453.1 L413.9 470.7 L395.6 473.9 L390.8 457 L373.6 454 L363.3 468.2 L347.3 458.9 L354.5 442.9 L343.2 429.5 L326.2 433.8 L319.8 416.4 L335.7 408.7 L335.7 391.3 L319.8 383.6 L326.2 366.2 L343.2 370.5 L354.5 357.1 L347.3 341.1 L363.3 331.8 L373.6 346 Z" fill="#1a1208" stroke="#1a1208" stroke-width="18" stroke-linejoin="round"/>
+<path d="M390.8 343 L395.6 326.1 L413.9 329.3 L412.6 346.9 L427.7 355.6 L442.3 345.7 L454.2 359.9 L441.9 372.5 L447.9 388.9 L465.4 390.7 L465.4 409.3 L447.9 411.1 L441.9 427.5 L454.2 440.1 L442.3 454.3 L427.7 444.4 L412.6 453.1 L413.9 470.7 L395.6 473.9 L390.8 457 L373.6 454 L363.3 468.2 L347.3 458.9 L354.5 442.9 L343.2 429.5 L326.2 433.8 L319.8 416.4 L335.7 408.7 L335.7 391.3 L319.8 383.6 L326.2 366.2 L343.2 370.5 L354.5 357.1 L347.3 341.1 L363.3 331.8 L373.6 346 Z" fill="url(#cobre2)"/>
+<circle cx="392" cy="400" r="40" fill="#5E3312" fill-opacity="0.55"/>
+<circle cx="392" cy="400" r="20" fill="#1a1208"/>
+<circle cx="392" cy="400" r="12" fill="#9BE15D"/>
+<path d="M222.6 184.3 L236.3 156.3 L267.1 166.3 L261.7 197 L290.2 217.7 L317.7 203.1 L336.8 229.3 L314.4 251 L325.2 284.4 L356.1 288.8 L356.1 321.2 L325.2 325.6 L314.4 359 L336.8 380.7 L317.7 406.9 L290.2 392.3 L261.7 413 L267.1 443.7 L236.3 453.7 L222.6 425.7 L187.4 425.7 L173.7 453.7 L142.9 443.7 L148.3 413 L119.8 392.3 L92.3 406.9 L73.2 380.7 L95.6 359 L84.8 325.6 L53.9 321.2 L53.9 288.8 L84.8 284.4 L95.6 251 L73.2 229.3 L92.3 203.1 L119.8 217.7 L148.3 197 L142.9 166.3 L173.7 156.3 L187.4 184.3 Z" fill="#1a1208" stroke="#1a1208" stroke-width="22" stroke-linejoin="round"/>
+<path d="M222.6 184.3 L236.3 156.3 L267.1 166.3 L261.7 197 L290.2 217.7 L317.7 203.1 L336.8 229.3 L314.4 251 L325.2 284.4 L356.1 288.8 L356.1 321.2 L325.2 325.6 L314.4 359 L336.8 380.7 L317.7 406.9 L290.2 392.3 L261.7 413 L267.1 443.7 L236.3 453.7 L222.6 425.7 L187.4 425.7 L173.7 453.7 L142.9 443.7 L148.3 413 L119.8 392.3 L92.3 406.9 L73.2 380.7 L95.6 359 L84.8 325.6 L53.9 321.2 L53.9 288.8 L84.8 284.4 L95.6 251 L73.2 229.3 L92.3 203.1 L119.8 217.7 L148.3 197 L142.9 166.3 L173.7 156.3 L187.4 184.3 Z" fill="url(#laton)" stroke="#FFE7AE" stroke-opacity="0.25" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="205" cy="305" r="96" fill="url(#latonInv)"/>
+<circle cx="205" cy="305" r="86" fill="url(#laton)"/>
+<circle cx="234.8" cy="239.1" r="7" fill="#3a2608" fill-opacity="0.7"/>
+<circle cx="233.3" cy="236.6" r="6" fill="#FFE6A8"/>
+<circle cx="234.8" cy="238.1" r="3" fill="#A5762C"/>
+<circle cx="274.9" cy="279.2" r="7" fill="#3a2608" fill-opacity="0.7"/>
+<circle cx="273.4" cy="276.7" r="6" fill="#FFE6A8"/>
+<circle cx="274.9" cy="278.2" r="3" fill="#A5762C"/>
+<circle cx="274.9" cy="335.8" r="7" fill="#3a2608" fill-opacity="0.7"/>
+<circle cx="273.4" cy="333.3" r="6" fill="#FFE6A8"/>
+<circle cx="274.9" cy="334.8" r="3" fill="#A5762C"/>
+<circle cx="234.8" cy="375.9" r="7" fill="#3a2608" fill-opacity="0.7"/>
+<circle cx="233.3" cy="373.4" r="6" fill="#FFE6A8"/>
+<circle cx="234.8" cy="374.9" r="3" fill="#A5762C"/>
+<circle cx="178.2" cy="375.9" r="7" fill="#3a2608" fill-opacity="0.7"/>
+<circle cx="176.7" cy="373.4" r="6" fill="#FFE6A8"/>
+<circle cx="178.2" cy="374.9" r="3" fill="#A5762C"/>
+<circle cx="138.1" cy="335.8" r="7" fill="#3a2608" fill-opacity="0.7"/>
+<circle cx="136.6" cy="333.3" r="6" fill="#FFE6A8"/>
+<circle cx="138.1" cy="334.8" r="3" fill="#A5762C"/>
+<circle cx="138.1" cy="279.2" r="7" fill="#3a2608" fill-opacity="0.7"/>
+<circle cx="136.6" cy="276.7" r="6" fill="#FFE6A8"/>
+<circle cx="138.1" cy="278.2" r="3" fill="#A5762C"/>
+<circle cx="178.2" cy="239.1" r="7" fill="#3a2608" fill-opacity="0.7"/>
+<circle cx="176.7" cy="236.6" r="6" fill="#FFE6A8"/>
+<circle cx="178.2" cy="238.1" r="3" fill="#A5762C"/>
+<circle cx="205" cy="305" r="66" fill="#1a1208"/>
+<circle cx="205" cy="305" r="58" fill="url(#cobre)"/>
+<circle cx="205" cy="305" r="48" fill="#0c1608"/>
+<circle cx="205" cy="305" r="42" fill="url(#nucleo)"/>
+<circle cx="192" cy="290" r="11" fill="#FFFFFF" fill-opacity="0.55"/>
+</svg>

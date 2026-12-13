@@ -32,3 +32,9 @@ func ramGB() int {
 	}
 	return 0
 }
+
+func comando(nombre string, args ...string) *exec.Cmd { return exec.Command(nombre, args...) }
+
+func prepararConsola() {}
+
+func ventana() bool { return false }

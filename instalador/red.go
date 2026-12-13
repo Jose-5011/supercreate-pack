@@ -49,7 +49,7 @@ func bajar(url, dest string) error {
 		hecho += int64(n)
 		if r.ContentLength > 0 && (hecho-ultimo)*20 >= r.ContentLength {
 			ultimo = hecho
-			fmt.Printf("\r  %d%%  ", hecho*100/r.ContentLength)
+			rep.progreso(hecho, r.ContentLength)
 		}
 		if e == io.EOF {
 			break
@@ -59,7 +59,7 @@ func bajar(url, dest string) error {
 			return e
 		}
 	}
-	fmt.Print("\r      \r")
+	rep.progreso(0, 0)
 	if err := f.Close(); err != nil {
 		return err
 	}
@@ -177,7 +177,7 @@ var reVersion = regexp.MustCompile(`version "(\d+)(?:\.(\d+))?`)
 
 // Versión mayor de un ejecutable java (0 si no corre).
 func majorJava(java string) int {
-	b, _ := exec.Command(java, "-version").CombinedOutput()
+	b, _ := comando(java, "-version").CombinedOutput()
 	m := reVersion.FindStringSubmatch(string(b))
 	if m == nil {
 		return 0

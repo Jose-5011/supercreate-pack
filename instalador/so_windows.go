@@ -3,6 +3,8 @@
 package main
 
 import (
+	"os"
+	"os/exec"
 	"syscall"
 	"unsafe"
 )
@@ -21,6 +23,35 @@ func activarColor() bool {
 	}
 	r, _, _ := k32.NewProc("SetConsoleMode").Call(uintptr(h), uintptr(m|0x0004))
 	return r != 0
+}
+
+// El .exe es de subsistema GUI (sin ventana negra detrás). Para --consola: si la salida ya va a un archivo o tubería se
+// respeta; si no, se abre una consola propia como la del instalador anterior.
+func prepararConsola() {
+	if h, err := syscall.GetStdHandle(syscall.STD_OUTPUT_HANDLE); err == nil && h != 0 && h != syscall.InvalidHandle {
+		if t, _ := syscall.GetFileType(h); t != 0 {
+			return
+		}
+	}
+	if r, _, _ := k32.NewProc("AllocConsole").Call(); r == 0 {
+		return
+	}
+	k32.NewProc("SetConsoleOutputCP").Call(65001)
+	k32.NewProc("SetConsoleCP").Call(65001)
+	abrir := func(std int, nombre string) *os.File {
+		h, _ := syscall.GetStdHandle(std)
+		return os.NewFile(uintptr(h), nombre)
+	}
+	os.Stdin = abrir(syscall.STD_INPUT_HANDLE, "/dev/stdin")
+	os.Stdout = abrir(syscall.STD_OUTPUT_HANDLE, "/dev/stdout")
+	os.Stderr = abrir(syscall.STD_ERROR_HANDLE, "/dev/stderr")
+}
+
+// Programas externos (java, tasklist) sin abrir ventanas de consola encima del instalador.
+func comando(nombre string, args ...string) *exec.Cmd {
+	c := exec.Command(nombre, args...)
+	c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000} // CREATE_NO_WINDOW
+	return c
 }
 
 // Ruta 8.3 (sin espacios); "" si no se pudo.

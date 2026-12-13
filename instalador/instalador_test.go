@@ -2,7 +2,10 @@ package main
 
 import (
 	"archive/zip"
+	"bytes"
+	"encoding/base64"
 	"encoding/json"
+	"image/png"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -336,3 +339,139 @@ func TestNeoforgeInstalado(t *testing.T) {
 		t.Error("completa")
 	}
 }
+
+func TestHTMLVentana(t *testing.T) {
+	h := htmlVentana()
+	if strings.Contains(h, "{{") || !strings.Contains(h, "data:image/svg+xml;base64,") || !strings.Contains(h, "data:image/png;base64,") {
+		t.Error("faltan recursos en la página")
+	}
+	for _, f := range []string{"sc_inicio", "sc_instalar", "sc_responder", "sc_desinstalar", "evento("} {
+		if !strings.Contains(h, f) {
+			t.Error("falta", f)
+		}
+	}
+	if out := os.Getenv("SC_HTML_OUT"); out != "" { // para capturas: SC_HTML_OUT=/ruta/x.html go test -run HTML
+		os.WriteFile(out, []byte(h), 0o644)
+	}
+}
+
+// Perfil tal como lo deja el instalador de NeoForge 21.1.x (claves verificadas en su ClientInstall).
+const perfilNF = `{"name":"NeoForge","type":"custom","lastVersionId":"neoforge-21.1.268","icon":"data:image/png;base64,AAAB"}`
+
+func TestQuitarPerfilNeoForge(t *testing.T) {
+	casos := []struct {
+		nombre, perfiles string
+		quitado, avisa   bool
+		quedan           []string
+	}{
+		{"recién creado", `{"NeoForge":` + perfilNF + `,"abc123":{"name":"Mi survival","type":"custom","lastVersionId":"1.21.1"}}`, true, false, []string{"abc123"}},
+		{"con fechas que agrega el launcher", `{"NeoForge":{"name":"NeoForge","type":"custom","lastVersionId":"neoforge-21.1.268","created":"x","lastUsed":"y"}}`, true, false, nil},
+		{"con carpeta propia: se deja", `{"NeoForge":{"name":"NeoForge","type":"custom","lastVersionId":"neoforge-21.1.268","gameDir":"C:/mods"}}`, false, true, []string{"NeoForge"}},
+		{"con argumentos: se deja", `{"NeoForge":{"name":"NeoForge","type":"custom","lastVersionId":"neoforge-21.1.268","javaArgs":"-Xmx8G"}}`, false, true, []string{"NeoForge"}},
+		{"renombrado: se deja", `{"NeoForge":{"name":"Mi NeoForge","type":"custom","lastVersionId":"neoforge-21.1.268"}}`, false, true, []string{"NeoForge"}},
+		{"otra versión de NeoForge: no es el nuestro", `{"NeoForge":{"name":"NeoForge","type":"custom","lastVersionId":"neoforge-21.1.100"}}`, false, false, []string{"NeoForge"}},
+		{"perfil del jugador llamado NeoForge (clave aleatoria)", `{"f00d":{"name":"NeoForge","type":"custom","lastVersionId":"neoforge-21.1.268"}}`, false, false, []string{"f00d"}},
+		{"el de SuperCreate nunca", `{"supercreate":{"name":"SuperCreate","type":"custom","lastVersionId":"neoforge-21.1.268"}}`, false, false, []string{"supercreate"}},
+		{"sin perfiles", `{}`, false, false, nil},
+	}
+	for _, c := range casos {
+		var m map[string]any
+		if err := json.Unmarshal([]byte(`{"profiles":`+c.perfiles+`}`), &m); err != nil {
+			t.Fatal(c.nombre, err)
+		}
+		q, av := quitarPerfilNeoForge(m, "21.1.268")
+		if q != c.quitado || (av != "") != c.avisa {
+			t.Errorf("%s: quitado=%v aviso=%q", c.nombre, q, av)
+		}
+		var quedan []string
+		for k := range m["profiles"].(map[string]any) {
+			quedan = append(quedan, k)
+		}
+		if !reflect.DeepEqual(quedan, c.quedan) {
+			t.Errorf("%s: quedan %v, quería %v", c.nombre, quedan, c.quedan)
+		}
+	}
+}
+
+func TestIconoPerfil(t *testing.T) {
+	m := map[string]any{}
+	aplicarPerfil(m, "/gd", "21.1.268", "-Xmx4G", t0)
+	ic, _ := m["profiles"].(map[string]any)["supercreate"].(map[string]any)["icon"].(string)
+	b64, ok := strings.CutPrefix(ic, "data:image/png;base64,")
+	if !ok {
+		t.Fatalf("icono: %.40q", ic)
+	}
+	raw, err := base64.StdEncoding.DecodeString(b64)
+	if err != nil {
+		t.Fatal(err)
+	}
+	img, err := png.Decode(bytes.NewReader(raw))
+	if err != nil || img.Bounds().Dx() != 128 || img.Bounds().Dy() != 128 {
+		t.Errorf("el icono debe ser un PNG de 128x128: %v %v", err, img.Bounds())
+	}
+}
+
+// Flujo completo del launcher oficial con NeoForge ya instalado (sin red): un solo perfil, con icono, en los dos archivos.
+func TestOficialUnSoloPerfil(t *testing.T) {
+	h := t.TempDir()
+	t.Setenv("HOME", h)
+	t.Setenv("XDG_DATA_HOME", "")
+	mc := carpetaOficial()
+	v := "21.1.268"
+	poner := func(f, s string) {
+		os.MkdirAll(filepath.Dir(f), 0o755)
+		os.WriteFile(f, []byte(s), 0o644)
+	}
+	poner(filepath.Join(mc, "versions", "neoforge-"+v, "neoforge-"+v+".json"), `{"arguments":{"game":["--fml.mcVersion","1.21.1","--fml.neoFormVersion","20240808.144430"]}}`)
+	cl := filepath.Join(mc, "libraries", "net", "minecraft", "client", "1.21.1-20240808.144430")
+	poner(filepath.Join(mc, "libraries", "net", "neoforged", "neoforge", v, "neoforge-"+v+"-client.jar"), "x")
+	poner(filepath.Join(cl, "client-1.21.1-20240808.144430-srg.jar"), "x")
+	poner(filepath.Join(cl, "client-1.21.1-20240808.144430-extra.jar"), "x")
+	ajeno := `"abc":{"name":"Mi survival","type":"custom","lastVersionId":"1.21.1","gameDir":"/x"}`
+	poner(filepath.Join(mc, "launcher_profiles.json"), `{"profiles":{"NeoForge":`+perfilNF+`,`+ajeno+`},"version":3}`)
+	poner(filepath.Join(mc, "launcher_profiles_microsoft_store.json"), `{"profiles":{"NeoForge":`+perfilNF+`}}`)
+	jar := filepath.Join(h, "lanzadera.jar")
+	poner(jar, "JAR")
+	*fLanzadera, *fRAM, *fSi = jar, 5, true
+	defer func() { *fLanzadera, *fRAM, *fSi = "", 0, false }()
+	rep = silencio{}
+	defer func() { rep = consola{} }()
+
+	if err := instalar(&cliente{Version: "1.7.0", Minecraft: "1.21.1", Neoforge: v}, "oficial"); err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{"launcher_profiles.json", "launcher_profiles_microsoft_store.json"} {
+		m, err := leerJSON(filepath.Join(mc, f))
+		if err != nil {
+			t.Fatal(err)
+		}
+		p := m["profiles"].(map[string]any)
+		if p["NeoForge"] != nil {
+			t.Errorf("%s: quedó el perfil NeoForge", f)
+		}
+		sc, _ := p["supercreate"].(map[string]any)
+		if sc == nil || sc["icon"] != iconoPerfil || !strings.Contains(sc["javaArgs"].(string), "-Xmx5G") {
+			t.Errorf("%s: perfil SuperCreate mal: %v", f, sc)
+		}
+		if bak, _ := filepath.Glob(filepath.Join(mc, f+".bak-supercreate-*")); len(bak) != 1 {
+			t.Errorf("%s: respaldo %v", f, bak)
+		}
+	}
+	m, _ := leerJSON(filepath.Join(mc, "launcher_profiles.json"))
+	if p := m["profiles"].(map[string]any); p["abc"] == nil || len(p) != 2 {
+		t.Errorf("perfiles finales: %v", p)
+	}
+	if res.Launcher == "" || len(res.Pasos) == 0 {
+		t.Errorf("resultado vacío: %+v", res)
+	}
+}
+
+type silencio struct{}
+
+func (silencio) linea(string, string)  {}
+func (silencio) plan(...string)        {}
+func (silencio) etapa(string)          {}
+func (silencio) progreso(int64, int64) {}
+func (silencio) detalle(string)        {}
+func (silencio) confirmar(string) bool { return true }
+func (silencio) carpeta(string) string { return "" }
