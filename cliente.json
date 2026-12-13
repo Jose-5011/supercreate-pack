@@ -1,5 +1,5 @@
 {
- "version": "1.6.2",
+ "version": "1.6.3",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "nucleo": {
@@ -624,6 +624,12 @@
    "opcional": "not-enough-animations",
    "nombre": "Not Enough Animations",
    "nota": "Animaciones extra en primera persona."
+  },
+  {
+   "path": "mods/open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
+   "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/ZekDWLzZ/open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
+   "algo": "sha512",
+   "hash": "cb43838600b6dd2532ae6ca989aa78e698ba838103e39f38dd9a26b805b52a30c15b13c60206861c3b335bdc35edd37ea7d2d7fe98dc829e277534883abe126f"
   },
   {
    "path": "mods/particlerain-4.0.4+1.21.1-neoforge.jar",

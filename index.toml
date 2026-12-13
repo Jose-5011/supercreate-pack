@@ -521,6 +521,11 @@ hash = "9859041664202d60bb0e16df9a62a29aabb4fb5222ee3b1511f66e25242af018"
 metafile = true
 
 [[files]]
+file = "mods/open-parties-and-claims.pw.toml"
+hash = "a4aeeafd790acf92d91b48c7c3518b6c76100ecebc1e23e8be6dc051a3a29c32"
+metafile = true
+
+[[files]]
 file = "mods/particle-rain.pw.toml"
 hash = "c7ccbc9c6aee27870a815d8f01645613390c49a537171e3bf5f3dc56c57220aa"
 metafile = true
