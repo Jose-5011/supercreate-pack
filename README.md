@@ -14,6 +14,7 @@ Se actualiza solo con [packwiz](https://packwiz.infra.link/): al abrir el juego 
 Descarga **SuperCreate-Instalador.exe** de la [última release del instalador](https://github.com/Jose-5011/supercreate-pack/releases/tag/instalador-v1.1.2) y ábrelo.
 Instala NeoForge, crea el perfil **SuperCreate** en tu launcher (oficial, Prism o CurseForge; en otros te dice qué pegar) y le pone el actualizador:
 cada vez que le des **Jugar**, baja solo lo que cambió del pack antes de que cargue el juego. No hay que volver a correr nada.
+**Linux / Mac**: usa `SuperCreate-Instalador-linux` o `-mac-arm64` de la [release 2.1.1](https://github.com/Jose-5011/supercreate-pack/releases/tag/instalador-v2.1.1-prueba) (las anteriores se atoraban al abrirlas con doble clic). Si no abre: `chmod +x` y ejecútalo desde una terminal.
 Windows puede avisar "editor desconocido" (no está firmado): *Más información → Ejecutar de todas formas*.
 
 ## Alternativa sin instalador (Windows)

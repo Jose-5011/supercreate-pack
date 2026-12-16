@@ -50,7 +50,12 @@ func preguntar(p string) string {
 	if entrada == nil {
 		entrada = bufio.NewReader(os.Stdin)
 	}
-	l, _ := entrada.ReadString('\n')
+	l, err := entrada.ReadString('\n')
+	if err != nil && l == "" { // sin teclado (p. ej. abierto con doble clic sin terminal): no repetir la pregunta para siempre
+		fmt.Println("\nNo hay terminal para contestar. Abre el instalador desde una terminal: ./" + filepath.Base(os.Args[0]))
+		sinTerminal()
+		os.Exit(2)
+	}
 	return strings.TrimSpace(l)
 }
 

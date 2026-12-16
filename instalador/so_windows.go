@@ -79,3 +79,6 @@ func ramGB() int {
 	}
 	return int((m.Total + 1<<29) >> 30) // redondeo: un equipo de "8 GB" reporta ~7.9
 }
+
+// En Windows siempre hay consola o ventana propia.
+func sinTerminal() {}
