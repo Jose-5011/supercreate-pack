@@ -475,3 +475,40 @@ func (silencio) progreso(int64, int64) {}
 func (silencio) detalle(string)        {}
 func (silencio) confirmar(string) bool { return true }
 func (silencio) carpeta(string) string { return "" }
+
+func TestServidorEnLista(t *testing.T) {
+	// Lista previa del jugador con etiquetas extra (icono, texturas) que deben sobrevivir.
+	previo := []etiqueta{{9, "servers", lista{10, []any{
+		[]etiqueta{{8, "name", "Otro"}, {8, "ip", "mc.ejemplo.com"}, {8, "icon", "AAAA"}, {1, "acceptTextures", byte(1)}},
+	}}}}
+	var w bytes.Buffer
+	w.WriteByte(10)
+	escribirCadena(&w, "")
+	escribirValor(&w, 10, previo)
+
+	nuevo, err := agregarServidor(w.Bytes())
+	if err != nil || nuevo == nil {
+		t.Fatalf("agregar: %v", err)
+	}
+	if !bytes.Contains(nuevo, []byte(servidorIP)) || !bytes.Contains(nuevo, []byte("mc.ejemplo.com")) || !bytes.Contains(nuevo, []byte("acceptTextures")) {
+		t.Fatal("perdió entradas o no agregó la nueva")
+	}
+	if otra, err := agregarServidor(nuevo); err != nil || otra != nil {
+		t.Fatalf("no es idempotente: %v", err)
+	}
+	if _, err := agregarServidor([]byte{1, 2, 3}); err == nil {
+		t.Fatal("aceptó un archivo corrupto")
+	}
+
+	d := t.TempDir()
+	if err := ponerServidor(d); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(filepath.Join(d, "servers.dat"))
+	if !bytes.Contains(b, []byte(servidorIP)) {
+		t.Fatal("no creó servers.dat")
+	}
+	if err := ponerServidor(d); err != nil || existe(filepath.Join(d, "servers.dat.bak-supercreate")) {
+		t.Fatal("segunda vez no debería tocar nada")
+	}
+}

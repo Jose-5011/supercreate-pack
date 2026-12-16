@@ -42,6 +42,10 @@ public final class Nucleo {
     static void run(Path dir, String manifiesto) throws Exception {
         @SuppressWarnings("unchecked") Map<String, Object> pack = (Map<String, Object>) Json.parse(manifiesto);
         String version = (String) pack.get("version");
+        if (pack.get("servidor") instanceof Map<?, ?> sv && sv.get("ip") instanceof String ip && sv.get("nombre") instanceof String nom) {
+            try { if (Servidores.poner(dir, nom, ip)) log("servidor " + ip + " agregado a la lista de Multijugador"); }
+            catch (Throwable e) { log("no pude agregar el servidor a la lista: " + e); } // nunca detiene la actualización
+        }
         Progreso v = new Progreso();
         try {
             sincronizar(dir, pack, version, v);

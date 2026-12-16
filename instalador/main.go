@@ -512,6 +512,9 @@ func marcar(gameDir string) {
 	if err := marcarPerfil(gameDir); err != nil {
 		aviso("No pude crear el marcador del perfil: " + err.Error())
 	}
+	if err := ponerServidor(gameDir); err != nil {
+		aviso("No pude agregar SuperCreate a la lista de servidores (agrégalo a mano: " + servidorIP + "): " + err.Error())
+	}
 }
 
 func fin(launcher string, pasos ...string) error {

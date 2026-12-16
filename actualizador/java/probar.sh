@@ -186,6 +186,48 @@ echo bmod > $G14/config/supercreate-mods-apagados.txt; out=$(correr $G14)
 manifiesto $T/cliente.json a; out=$(correr $G14)
 chk "si sale del pack se borra también apagado" '[ ! -e $G14/mods/b.jar.disabled ] && [ ! -e $G14/mods/b.jar ]'
 
+echo "== Caso 15: servidor en la lista de Multijugador (conserva la lista del jugador, no duplica)"
+G15=$T/g15; mkdir -p $G15
+python3 - $G15/servers.dat <<'P'
+import struct,sys
+s=lambda x:struct.pack('>H',len(x))+x.encode()
+srv=b'\x08'+s('name')+s('Otro')+b'\x08'+s('ip')+s('mc.ejemplo.com')+b'\x01'+s('acceptTextures')+b'\x01'+b'\x00'
+open(sys.argv[1],'wb').write(b'\x0a'+s('')+b'\x09'+s('servers')+b'\x0a'+struct.pack('>i',1)+srv+b'\x00')
+P
+NUC=1; manifiesto $T/cliente.json a
+sed -i 's|"files":|"servidor":{"nombre":"SuperCreate","ip":"x.tun.ply.gg"},"files":|' $T/cliente.json
+leer() { python3 - $1 <<'P'
+import struct,sys
+d=open(sys.argv[1],'rb').read();p=0
+def rd(n):
+    global p;b=d[p:p+n];p+=n;return b
+def s():
+    n=struct.unpack('>H',rd(2))[0];return rd(n).decode()
+def v(t):
+    if t==1:return rd(1)[0]
+    if t==8:return s()
+    if t==9:
+        e=rd(1)[0];n=struct.unpack('>i',rd(4))[0];return [v(e) for _ in range(n)]
+    if t==10:
+        o={}
+        while True:
+            q=rd(1)[0]
+            if q==0:return o
+            k=s();o[k]=v(q)
+rd(1);s();print([(x['name'],x['ip'],x.get('acceptTextures')) for x in v(10)['servers']],len(d)-p)
+P
+}
+out=$(correr $G15); l1=$(leer $G15/servers.dat)
+chk "agregado primero y conserva el otro" '[[ $l1 == "[('"'"'SuperCreate'"'"', '"'"'x.tun.ply.gg'"'"', None), ('"'"'Otro'"'"', '"'"'mc.ejemplo.com'"'"', 1)] 0" ]]'
+chk "respaldo creado" '[ -f $G15/servers.dat.bak-supercreate ]'
+out=$(correr $G15)
+chk "segunda vez no duplica" '[ "$(leer $G15/servers.dat)" = "$l1" ]'
+chk "el juego arrancó" '[[ $out == *"JUEGO ARRANCÓ"* ]]'
+G15b=$T/g15b; out=$(correr $G15b)
+chk "sin servers.dat lo crea" '[[ "$(leer $G15b/servers.dat)" == *SuperCreate* ]]'
+mkdir -p $T/g15c; echo basura > $T/g15c/servers.dat; out=$(correr $T/g15c)
+chk "archivo roto: no lo toca y el juego arranca" '[ "$(cat $T/g15c/servers.dat)" = basura ] && [[ $out == *"JUEGO ARRANCÓ"* ]]'
+
 echo "== Extra: soloRevisar sobre el cliente.json real de GitHub"
 out=$($JAVA -Djava.awt.headless=true -Dsupercreate.pruebas=true -Dsupercreate.soloRevisar=true -javaagent:$B/supercreate-actualizador.jar -cp $T/clases Falso --gameDir $T/real 2>&1)
 echo "  $out" | head -3
