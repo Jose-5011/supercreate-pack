@@ -1,0 +1,13 @@
+name = "Music Disc Maker"
+filename = "music_disc_maker-3.1.6-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "081343bb52f102562ca5f43f9ee603ac10f00e74"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10130010
+project-id = 1564253

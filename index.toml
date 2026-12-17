@@ -501,6 +501,11 @@ hash = "6bc414cc0f2d4c078fe83f384d786343f701f371d657c5279b5b0df1595804bd"
 metafile = true
 
 [[files]]
+file = "mods/music-disc-maker.pw.toml"
+hash = "da80c8a862bd615f3e44d2e02975d9b6acbe68f2420ca92968cd093216cecad5"
+metafile = true
+
+[[files]]
 file = "mods/noisium.pw.toml"
 hash = "d424a9260ef51bc102e56f0423d91dfabb739ccca8a86eb1c450ea631b739280"
 metafile = true
@@ -617,7 +622,7 @@ metafile = true
 
 [[files]]
 file = "mods/supercreate-aire-toxico.pw.toml"
-hash = "807ce41584f976a87d2ac6e8bb43920edaa455cda39e7bf831c2ae13048c70c8"
+hash = "41ff37bd27414b145e71316e4f95b2366b44a632adbf5c0eed47103ca8a23193"
 metafile = true
 
 [[files]]

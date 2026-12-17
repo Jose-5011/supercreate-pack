@@ -1,5 +1,5 @@
 {
- "version": "1.11.0",
+ "version": "1.11.2",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -609,6 +609,12 @@
    "hash": "f95c0cc881211ee0442434976775e07aae40b4a2ba4e3a85455bc57ca9d3c991e239cd98374a8abd442dc9c378dcd9001e2caa1bf69991d424b5652dd7f3483b"
   },
   {
+   "path": "mods/music_disc_maker-3.1.6-neoforge-1.21.1.jar",
+   "url": "https://mediafilez.forgecdn.net/files/10130/10/music_disc_maker-3.1.6-neoforge-1.21.1.jar",
+   "algo": "sha1",
+   "hash": "081343bb52f102562ca5f43f9ee603ac10f00e74"
+  },
+  {
    "path": "mods/Northstar-0.6.6+1.21.1.jar",
    "url": "https://cdn.modrinth.com/data/UZiq3QVW/versions/2xMVbJcV/Northstar-0.6.6%2B1.21.1.jar",
    "algo": "sha512",
@@ -747,10 +753,10 @@
    "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.11.0.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.11.0/supercreate-1.11.0.jar",
+   "path": "mods/supercreate-1.11.1.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.11.1/supercreate-1.11.1.jar",
    "algo": "sha256",
-   "hash": "b38f97ce3dc0d412473cc387407b40497586e0a8e9ecfcea94676bf99eff4169"
+   "hash": "042c7be522a44c5850095e95f2f7b640bef6d3692e41c526bbe23fc9e44ae8c8"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
