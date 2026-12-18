@@ -1,8 +1,8 @@
 name = "SuperCreate Aire Toxico"
-filename = "supercreate-1.11.1.jar"
+filename = "supercreate-1.11.5.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.11.1/supercreate-1.11.1.jar"
+url = "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.11.5/supercreate-1.11.5.jar"
 hash-format = "sha256"
-hash = "042c7be522a44c5850095e95f2f7b640bef6d3692e41c526bbe23fc9e44ae8c8"
+hash = "79df29c968a7ca50fd4ed1adf3ae8e2ce9e0ac50b68fac612a302bbfb840d0b9"
