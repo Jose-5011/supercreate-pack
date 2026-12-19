@@ -421,6 +421,11 @@ hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
 metafile = true
 
 [[files]]
+file = "mods/keybind-atlas.pw.toml"
+hash = "5f48508a9cac7b291600d3b91149911278ccea79b65f7a45aa92e5b06882f8ad"
+metafile = true
+
+[[files]]
 file = "mods/kotlin-for-forge.pw.toml"
 hash = "52be2f8af37fa9a10f817b3a676e56c9cdf33a3632048d8e922312878244b794"
 metafile = true
@@ -627,7 +632,7 @@ metafile = true
 
 [[files]]
 file = "mods/supercreate-aire-toxico.pw.toml"
-hash = "5e2cf34367287a9542f45e27b58d1135ba8f7376abd30c280eb4dac1a70d0c30"
+hash = "cfe463ea1e8e504dfa64f403124fba279a6409d60c5cdbfd8040b5f5bb610269"
 metafile = true
 
 [[files]]

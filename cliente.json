@@ -1,5 +1,5 @@
 {
- "version": "1.11.4",
+ "version": "1.11.5",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -510,6 +510,12 @@
    "hash": "ba1534370217b888f4cec4381139029745ff99339fe8b0a787c10d9aa1544d178fa621766a26b01a4ea6503a249e1a3ae20275de5787aa107dff4ac007d9a9e8"
   },
   {
+   "path": "mods/KeybindAtlas-v3.0.0-mc1.21.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/fokFjwwh/versions/r5GwaT7L/KeybindAtlas-v3.0.0-mc1.21.1-neoforge.jar",
+   "algo": "sha512",
+   "hash": "2c5c7fdc10d6746e221245efe06523e6634ab14d4eb0bf4564c76b9d4526c764b940d8d2f420ff295be2f2fd5000fae26c12ac9a68d5ff809fdebe193d18a324"
+  },
+  {
    "path": "mods/kotlinforforge-5.13.0-all.jar",
    "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar",
    "algo": "sha512",
@@ -759,10 +765,10 @@
    "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.11.5.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.11.5/supercreate-1.11.5.jar",
+   "path": "mods/supercreate-1.11.6.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.11.6/supercreate-1.11.6.jar",
    "algo": "sha256",
-   "hash": "79df29c968a7ca50fd4ed1adf3ae8e2ce9e0ac50b68fac612a302bbfb840d0b9"
+   "hash": "412ecdf118f37b025a0834ebef812190da3c6b7f0460a5039d42e6f84a9f065c"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
