@@ -1,0 +1,18 @@
+name = "Awsome Music Overlay"
+filename = "amo2-0.1-neoforge-1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/VPX9vMQT/versions/z0BjDpSp/amo2-0.1-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "b10ea3a2593a6d3c35786a6c6569dbdda9a2120e669e44b0f82c038d734db28caea67dd96026b36ad7c2b59cbc62403de0da79a91ea6dd5d472320b8ab05edfe"
+
+[update]
+[update.modrinth]
+mod-id = "VPX9vMQT"
+version = "z0BjDpSp"
+
+[option]
+optional = true
+default = true
+description = "Muestra la canción que suena en tu PC (Spotify, YouTube...) y su letra. Configúralo en Mods > Awesome Music Overlay."

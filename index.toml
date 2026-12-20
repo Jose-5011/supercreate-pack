@@ -66,6 +66,11 @@ hash = "f54cf71372645810ce22b0ba68e706139565437150e4cfd22bde4c14606099c4"
 metafile = true
 
 [[files]]
+file = "mods/awsome-music-overlay.pw.toml"
+hash = "a1cc76fb4990c1750a8929da7418f0b435ed9e28eed499b4bcf7076295bc349c"
+metafile = true
+
+[[files]]
 file = "mods/baguettelib.pw.toml"
 hash = "ad964c7bc216dc509aba7cc617456a340e7746565e79d0cd4fab8a4d31ec95ed"
 metafile = true

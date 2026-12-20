@@ -1,5 +1,5 @@
 {
- "version": "1.11.8",
+ "version": "1.11.9",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -64,6 +64,15 @@
    "url": "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/dJgL278E/athena-neoforge-1.21.1-4.0.6.jar",
    "algo": "sha512",
    "hash": "ab40a306a26ce834daae921a1e87768cd2538a4bfe27a4480f97af854084cc334e7416b1bd0b7583834a32a86951283f29fd4b1df7b98a967a6b26a3ec05e2cf"
+  },
+  {
+   "path": "mods/amo2-0.1-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/VPX9vMQT/versions/z0BjDpSp/amo2-0.1-neoforge-1.21.1.jar",
+   "algo": "sha512",
+   "hash": "b10ea3a2593a6d3c35786a6c6569dbdda9a2120e669e44b0f82c038d734db28caea67dd96026b36ad7c2b59cbc62403de0da79a91ea6dd5d472320b8ab05edfe",
+   "opcional": "awsome-music-overlay",
+   "nombre": "Awsome Music Overlay",
+   "nota": "Muestra la canción que suena en tu PC (Spotify, YouTube...) y su letra. Configúralo en Mods > Awesome Music Overlay."
   },
   {
    "path": "mods/baguettelib-1.21.1-NeoForge-2.0.7.jar",
