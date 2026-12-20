@@ -1,12 +1,12 @@
 name = "SuperCreate"
 author = "José Luis"
-version = "1.11.5"
+version = "1.11.6"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "b3a764de5759937a1b56c7b5fc2a248ab892d35da395766266c9925988a69398"
+hash = "2f8b102a513d7190c820403739d0c41d67731c41abfc09b74ec3cbdd03d43874"
 
 [versions]
 minecraft = "1.21.1"

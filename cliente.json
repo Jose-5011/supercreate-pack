@@ -1,5 +1,5 @@
 {
- "version": "1.11.5",
+ "version": "1.11.6",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -25,6 +25,12 @@
    "opcional": "3dskinlayers",
    "nombre": "3D Skin Layers",
    "nota": "Skins de jugadores en 3D."
+  },
+  {
+   "path": "mods/aeronautics_replay-1.0.4.jar",
+   "url": "https://cdn.modrinth.com/data/KD2QrWTM/versions/tTmUhGBg/aeronautics_replay-1.0.4.jar",
+   "algo": "sha512",
+   "hash": "eae18610143541147a10d21813b33e0d5e409be2a14095f0716b69e37953657dbe50a63c8ebf38f3f5930e25224e5758e72458595ec3acf79d23093a00d32443"
   },
   {
    "path": "mods/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
@@ -669,6 +675,18 @@
    "hash": "d265016586d39d7e0ac63b064fcad6fd64df79ce885ae81aa1d7a51ba32b4c6849c4b3021b563667eb392599512fe193adfa52b40d99a101ab411dd0b5c5d484"
   },
   {
+   "path": "mods/ragdoll_reactions-1.21.1-0.8.0.jar",
+   "url": "https://cdn.modrinth.com/data/6awFMFjR/versions/ITBE1E6c/ragdoll_reactions-1.21.1-0.8.0.jar",
+   "algo": "sha512",
+   "hash": "3f5aadd27f8ba2f19cdf432e052617f2ddd9abf152c36edd2eacd3e944b43faea57ec86f198b998bdfff776d6aa82709f5e0b52c9cb8e185d3fc1860a7e65cfd"
+  },
+  {
+   "path": "mods/reforgedplaymod-1.21.1-0.3.jar",
+   "url": "https://mediafilez.forgecdn.net/files/6942/967/reforgedplaymod-1.21.1-0.3.jar",
+   "algo": "sha1",
+   "hash": "0e7d8794fb81756e58d8559fc3ab88abc9b6d511"
+  },
+  {
    "path": "mods/resourcefullib-neoforge-1.21-3.0.12.jar",
    "url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/x99nCLTm/resourcefullib-neoforge-1.21-3.0.12.jar",
    "algo": "sha512",
@@ -679,6 +697,24 @@
    "url": "https://cdn.modrinth.com/data/B3pb093D/versions/hZ6B2Z0x/ritchiesprojectilelib-2.1.2%2Bmc.1.21.1-neoforge.jar",
    "algo": "sha512",
    "hash": "6d64c84505a5a8fbb96d106603065465c5a2314ec09636900c5c1a31014c12fa68f1a41e758313cbf0d6f95d9a1f53bd67339020f7d8db0e184c23f66aee0330"
+  },
+  {
+   "path": "mods/ragdoll_corpse-1.21.1-0.4.0.jar",
+   "url": "https://cdn.modrinth.com/data/uetGbPKW/versions/7o7DeIN5/ragdoll_corpse-1.21.1-0.4.0.jar",
+   "algo": "sha512",
+   "hash": "611493182032dbdad646ca61df53dfd8dfe0b5a536fe713de48cc71ce4c4c8d07ed24e27634371bed2f309e3df09336ae36f310caa29526e6e814f8c19a2d904"
+  },
+  {
+   "path": "mods/sable_player_ragdoll-1.21.1-0.8.1.jar",
+   "url": "https://cdn.modrinth.com/data/I3mWDgfy/versions/7VQ9pGev/sable_player_ragdoll-1.21.1-0.8.1.jar",
+   "algo": "sha512",
+   "hash": "3cb14194cd5fac318cd0933a059442463a6a620926bdccb04d44d81e7c9fb0578f7a95f494f37f9b70ee32fac1e2f18e81203a2acc52f4d264897f1a691f8b85"
+  },
+  {
+   "path": "mods/sablereforgedplay-1.21.1-1.0.0.jar",
+   "url": "https://cdn.modrinth.com/data/n5DHyhc5/versions/8BohHA51/sablereforgedplay-1.21.1-1.0.0.jar",
+   "algo": "sha512",
+   "hash": "c0965b53b7a4e238a04d6666a4b72aa32fc0cd3533929f2494225407c742134235eb92bcb29d680717e5067fe271d8a7b115e32a8b842dcececaf44c6e1ef5f1"
   },
   {
    "path": "mods/sable-neoforge-1.21.1-2.0.6.jar",
@@ -849,6 +885,18 @@
    "hash": "7e3cf0b429e8a1c51dca094c2d8eabf12245bb42cbcd8b6e3e54959f931bef93201b81a08d200b417059aaa438e8eb445c3978a09568597bfb588199b7775967"
   },
   {
+   "path": "resourcepacks/Better-Leaves-9.6.zip",
+   "url": "https://cdn.modrinth.com/data/uvpymuxq/versions/w4ReEpuG/Better-Leaves-9.6.zip",
+   "algo": "sha512",
+   "hash": "793dacaca4c200656e8875195e42975ecb628af114e13aad2059368b51cf45f00280f86075368e9adf492e847718a9d593bdf481664e10cf1aa9628d2a51a8d6"
+  },
+  {
+   "path": "resourcepacks/Faithful 32x - 1.21.1.zip",
+   "url": "https://cdn.modrinth.com/data/w0TnApzs/versions/ruZOIEZE/Faithful%2032x%20-%201.21.1.zip",
+   "algo": "sha512",
+   "hash": "5ceaff9539f1440434a7255a5ede1118b00491f85db5c414fb4463872bd041a590e84275daa3bfaecd52772967f114d09c53dc97070e6d3959752f31d4a63885"
+  },
+  {
    "path": "resourcepacks/FreshAnimations_v1.11.2_1.20+.zip",
    "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/HC1XRKGD/FreshAnimations_v1.11.2_1.20%2B.zip",
    "algo": "sha512",
@@ -859,6 +907,12 @@
    "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
    "algo": "sha512",
    "hash": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e"
+  },
+  {
+   "path": "shaderpacks/MakeUp-UltraFast-9.6b.zip",
+   "url": "https://cdn.modrinth.com/data/izsIPI7a/versions/lmC9ppNR/MakeUp-UltraFast-9.6b.zip",
+   "algo": "sha512",
+   "hash": "a44b5d1fc74d62aae61b91c76ee84d2213547586b79119ab84926b78e30cafd01ed7ded3451f478fd1634f2e7026e839b828a4eb197ccf4408f599d23dc2dce4"
   },
   {
    "path": "config/DistantHorizons.toml",
