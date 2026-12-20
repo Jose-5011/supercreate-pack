@@ -78,6 +78,12 @@
    "hash": "a581c766b6a286e8534f7a5a18d12850e24f7665daa4a74c39bfb44c44cc93ba2b1e6f8ee3ef621040fde4436f17ab15a43741668eeee8f1b4774e0a99a0c760"
   },
   {
+   "path": "mods/betterdays-1.21.1-3.3.6.3-NEOFORGE.jar",
+   "url": "https://cdn.modrinth.com/data/tPLE214j/versions/Ho93yCC3/betterdays-1.21.1-3.3.6.3-NEOFORGE.jar",
+   "algo": "sha512",
+   "hash": "0eb11977abb06a0c36764019a9299347480bfc728233a2df4e968b368487626728d546ade45a2edcb0e620485189e440c22fc7a99671888a86367514551ac78d"
+  },
+  {
    "path": "mods/chipped-neoforge-1.21.1-4.0.2.jar",
    "url": "https://cdn.modrinth.com/data/BAscRYKm/versions/eqVowbGc/chipped-neoforge-1.21.1-4.0.2.jar",
    "algo": "sha512",
@@ -929,10 +935,31 @@
    "preservar": true
   },
   {
+   "path": "config/betterdays-common.toml",
+   "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/betterdays-common.toml",
+   "algo": "sha256",
+   "hash": "e5f708998ac945a89eaf90665f4511c4154ed1d62bf048ac2cc89fee8615ee98",
+   "preservar": true
+  },
+  {
+   "path": "config/keybindatlas/sets/supercreate-70.json",
+   "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/keybindatlas/sets/supercreate-70.json",
+   "algo": "sha256",
+   "hash": "0f5d8b3b53ca8f226304dbed149ed7735dd4f79ae57d30d0c4f365f72b7f3441",
+   "preservar": true
+  },
+  {
+   "path": "config/replaymod.json",
+   "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/replaymod.json",
+   "algo": "sha256",
+   "hash": "c46129458109d954edd4d7fad21f3b918f9195f635c99fdf84dec6fbe27abf35",
+   "preservar": true
+  },
+  {
    "path": "options.txt",
    "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/options.txt",
    "algo": "sha256",
-   "hash": "dd9a6f3f3c97366c7d27e0de5769905f75783353a040777ab67ab1412b20d90b",
+   "hash": "0f79b8c638a91770c85f9814d4a4bd3d2f4999459ba6df951e57abc51add2848",
    "preservar": true
   }
  ]

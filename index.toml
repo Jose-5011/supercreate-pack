@@ -16,6 +16,11 @@ hash = "e5f708998ac945a89eaf90665f4511c4154ed1d62bf048ac2cc89fee8615ee98"
 preserve = true
 
 [[files]]
+file = "config/keybindatlas/sets/supercreate-70.json"
+hash = "0f5d8b3b53ca8f226304dbed149ed7735dd4f79ae57d30d0c4f365f72b7f3441"
+preserve = true
+
+[[files]]
 file = "config/replaymod.json"
 hash = "c46129458109d954edd4d7fad21f3b918f9195f635c99fdf84dec6fbe27abf35"
 preserve = true
@@ -762,7 +767,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "dd9a6f3f3c97366c7d27e0de5769905f75783353a040777ab67ab1412b20d90b"
+hash = "0f79b8c638a91770c85f9814d4a4bd3d2f4999459ba6df951e57abc51add2848"
 preserve = true
 
 [[files]]
