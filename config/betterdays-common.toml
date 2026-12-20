@@ -1,0 +1,19 @@
+# SuperCreate: días de 40 min (20 de día + 20 de noche) en vez de 20.
+[time]
+	speedMethod = "RATIO"
+	daySpeed = 0.5
+	nightSpeed = 0.5
+
+[sleep]
+	enableSleepFeature = true
+
+	[sleep.messages]
+
+		[sleep.messages.morning]
+			message = "§e§o¡Amaneció!"
+
+		[sleep.messages.enterBed]
+			message = "${player} se fue a dormir. [${sleepingPlayers}/${totalPlayers}]"
+
+		[sleep.messages.leaveBed]
+			message = "${player} se levantó. [${sleepingPlayers}/${totalPlayers}]"

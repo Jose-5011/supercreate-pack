@@ -11,6 +11,16 @@ hash = "08fddd0ccc6a009ee8720299caaa4db47fa56cb8b9348bbebec59b1da6467765"
 preserve = true
 
 [[files]]
+file = "config/betterdays-common.toml"
+hash = "e5f708998ac945a89eaf90665f4511c4154ed1d62bf048ac2cc89fee8615ee98"
+preserve = true
+
+[[files]]
+file = "config/replaymod.json"
+hash = "c46129458109d954edd4d7fad21f3b918f9195f635c99fdf84dec6fbe27abf35"
+preserve = true
+
+[[files]]
 file = "mods/3dskinlayers.pw.toml"
 hash = "bc9f38a0a025c890cce582f8b904a6d9155d5dfb3e3ff1058a1c093fa87100cd"
 metafile = true
@@ -58,6 +68,11 @@ metafile = true
 [[files]]
 file = "mods/balm.pw.toml"
 hash = "a680f13dea4ffe89f04607877ea30ed670097500ca16ecbfaa72af8b4f547ea7"
+metafile = true
+
+[[files]]
+file = "mods/betterdays.pw.toml"
+hash = "f567df6f58cbb28cd6e28dfa72dde29ed8c787afc6e4694c797b0896fa07c8f6"
 metafile = true
 
 [[files]]
