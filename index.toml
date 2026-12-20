@@ -257,7 +257,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-tick-control.pw.toml"
-hash = "57d4faee3ea68349b474c380d6c8210341a72572a9ab4a1aec0526e3a827fd4e"
+hash = "c6e22d6fba779f810fcb0bd2aad7cdee7cdcbd6421b27b74afccfb0f7280fcbe"
 metafile = true
 
 [[files]]

@@ -1,5 +1,5 @@
 {
- "version": "1.11.6",
+ "version": "1.11.7",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -306,10 +306,10 @@
    "hash": "def5c767467bf7863e2efc1a8cc3bf3442e1090ee1504e447c4120b9ff4ff6780de93d2a7d1bf696cd19407010d465b99f00bbf780776b0a9648804fa1b45f75"
   },
   {
-   "path": "mods/createtickcontroller-1.21.1-1.7.21.jar",
-   "url": "https://mediafilez.forgecdn.net/files/10053/530/createtickcontroller-1.21.1-1.7.21.jar",
+   "path": "mods/createtickcontroller-1.21.1-1.7.29.jar",
+   "url": "https://mediafilez.forgecdn.net/files/10389/265/createtickcontroller-1.21.1-1.7.29.jar",
    "algo": "sha1",
-   "hash": "1fba77b4135edb6dce365781c93b14f120fdcf9f"
+   "hash": "1a07f4eb50ec6ade7aeffde23fd168c4dd0ac544"
   },
   {
    "path": "mods/tracks_plus-1.0.6b7.jar",
