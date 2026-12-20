@@ -1,5 +1,5 @@
 {
- "version": "1.11.9",
+ "version": "1.11.10",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -924,12 +924,6 @@
    "hash": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e"
   },
   {
-   "path": "shaderpacks/MakeUp-UltraFast-9.6b.zip",
-   "url": "https://cdn.modrinth.com/data/izsIPI7a/versions/lmC9ppNR/MakeUp-UltraFast-9.6b.zip",
-   "algo": "sha512",
-   "hash": "a44b5d1fc74d62aae61b91c76ee84d2213547586b79119ab84926b78e30cafd01ed7ded3451f478fd1634f2e7026e839b828a4eb197ccf4408f599d23dc2dce4"
-  },
-  {
    "path": "config/DistantHorizons.toml",
    "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/DistantHorizons.toml",
    "algo": "sha256",
@@ -970,6 +964,12 @@
    "algo": "sha256",
    "hash": "0f79b8c638a91770c85f9814d4a4bd3d2f4999459ba6df951e57abc51add2848",
    "preservar": true
+  },
+  {
+   "path": "shaderpacks/MakeUp-UltraFast-9.6b.zip",
+   "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/shaderpacks/MakeUp-UltraFast-9.6b.zip",
+   "algo": "sha256",
+   "hash": "4db9d7b662727526000e64d8cd563b728fd76bfa69de3b804ae2cfafd63c672d"
   }
  ]
 }

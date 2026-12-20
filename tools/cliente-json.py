@@ -23,6 +23,9 @@ for e in tomllib.load(open('index.toml', 'rb'))['files']:
     if e.get('preserve') and not e.get('metafile'):
         files.append({'path': e['file'], 'url': REPO_RAW + urllib.parse.quote(e['file']), 'algo': 'sha256',
                       'hash': hashlib.sha256(open(e['file'], 'rb').read()).hexdigest(), 'preservar': True})
+    elif not e.get('metafile') and e['file'].startswith(('mods/', 'resourcepacks/', 'shaderpacks/')):  # archivo propio en el repo (p. ej. shader parchado)
+        files.append({'path': e['file'], 'url': REPO_RAW + urllib.parse.quote(e['file']), 'algo': 'sha256',
+                      'hash': hashlib.sha256(open(e['file'], 'rb').read()).hexdigest()})
 # Jars del actualizador Java (actualizador/java/build/, lo genera build.sh); versiones y nombres en versiones.json
 vers = json.load(open('actualizador/java/versiones.json'))
 def asset(k):

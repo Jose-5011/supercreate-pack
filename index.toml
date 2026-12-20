@@ -791,11 +791,10 @@ hash = "6a489b37b949921beffb24adb91d6f572c4ee82668b7dc15b8aaedd767476aad"
 metafile = true
 
 [[files]]
-file = "shaderpacks/complementary-reimagined.pw.toml"
-hash = "80af4c44d04126210e622677a7f0331bb6fb17abda4be5fb7fe9561f3a0fe470"
-metafile = true
+file = "shaderpacks/MakeUp-UltraFast-9.6b.zip"
+hash = "4db9d7b662727526000e64d8cd563b728fd76bfa69de3b804ae2cfafd63c672d"
 
 [[files]]
-file = "shaderpacks/makeup-ultra-fast-shaders.pw.toml"
-hash = "dd2b23fc7c9523117c44e01d6b4ad918bb9a2d63e32d886e39bfc480dad84956"
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "80af4c44d04126210e622677a7f0331bb6fb17abda4be5fb7fe9561f3a0fe470"
 metafile = true
