@@ -1,5 +1,5 @@
 {
- "version": "1.11.10",
+ "version": "1.12.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -714,12 +714,6 @@
    "hash": "6d64c84505a5a8fbb96d106603065465c5a2314ec09636900c5c1a31014c12fa68f1a41e758313cbf0d6f95d9a1f53bd67339020f7d8db0e184c23f66aee0330"
   },
   {
-   "path": "mods/ragdoll_corpse-1.21.1-0.4.0.jar",
-   "url": "https://cdn.modrinth.com/data/uetGbPKW/versions/7o7DeIN5/ragdoll_corpse-1.21.1-0.4.0.jar",
-   "algo": "sha512",
-   "hash": "611493182032dbdad646ca61df53dfd8dfe0b5a536fe713de48cc71ce4c4c8d07ed24e27634371bed2f309e3df09336ae36f310caa29526e6e814f8c19a2d904"
-  },
-  {
    "path": "mods/sable_player_ragdoll-1.21.1-0.8.1.jar",
    "url": "https://cdn.modrinth.com/data/I3mWDgfy/versions/7VQ9pGev/sable_player_ragdoll-1.21.1-0.8.1.jar",
    "algo": "sha512",
@@ -816,10 +810,10 @@
    "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.11.6.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.11.6/supercreate-1.11.6.jar",
+   "path": "mods/supercreate-1.11.7.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.11.7/supercreate-1.11.7.jar",
    "algo": "sha256",
-   "hash": "412ecdf118f37b025a0834ebef812190da3c6b7f0460a5039d42e6f84a9f065c"
+   "hash": "3c60d7544985437add89f522ac2c14cd270bb284559e99c70935bcb5d1b07c5f"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",

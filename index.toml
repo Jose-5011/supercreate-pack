@@ -601,11 +601,6 @@ hash = "7815e5a589de0c02a62ae83590e1f75f4d0c269e48f2435ce2ac448976ddf49f"
 metafile = true
 
 [[files]]
-file = "mods/sable-ragdoll-corpse.pw.toml"
-hash = "9c418d8a79d2e1cbe199b2e1e78d36dd51e18a0858c7de90de4e64ac7dc5484f"
-metafile = true
-
-[[files]]
 file = "mods/sable-ragdolls.pw.toml"
 hash = "b3ed49355ebdaebfecc279916f873901b57ee9f10e8b7a50c3a46d41ce28df96"
 metafile = true
@@ -687,7 +682,7 @@ metafile = true
 
 [[files]]
 file = "mods/supercreate-aire-toxico.pw.toml"
-hash = "cfe463ea1e8e504dfa64f403124fba279a6409d60c5cdbfd8040b5f5bb610269"
+hash = "48fb17a6ad86635a24b2510756cc43dbe10d4bdad638136fdcca0618cfd2f5fd"
 metafile = true
 
 [[files]]
