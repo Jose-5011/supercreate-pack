@@ -34,7 +34,7 @@ def asset(k):
     return {'version': v, 'url': f"https://github.com/Jose-5011/supercreate-pack/releases/download/actualizador-v{v}/{vers[k]['archivo']}",
             'sha256': hashlib.sha256(open(jar, 'rb').read()).hexdigest()}
 out = {'version': pack['version'], 'minecraft': pack['versions']['minecraft'], 'neoforge': pack['versions']['neoforge'],
-       'servidor': {'nombre': 'SuperCreate', 'ip': 'traded-malcolm.tun.ply.gg'},  # el núcleo lo pone en servers.dat si falta
+       'servidor': {'nombre': 'SuperCreate (nube)', 'ip': '216.225.144.246:9025'},  # el núcleo lo pone en servers.dat si falta
        'nucleo': asset('nucleo'), 'lanzadera': asset('lanzadera'), 'files': files}
 json.dump(out, open('cliente.json', 'w'), indent=1, ensure_ascii=False)
 print(f"cliente.json: {pack['version']}, {len(files)} archivos")
