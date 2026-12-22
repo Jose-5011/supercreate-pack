@@ -246,16 +246,6 @@ hash = "39499039e11a6e0f50542d80af94c172342fdb686f3a59d5ee4457d978a54e75"
 metafile = true
 
 [[files]]
-file = "mods/create-northstar-aeronautics-compatibility.pw.toml"
-hash = "408bc205d7c23a5803266f69f57921bc014814d9a62927f6221e611c8cb7f9f5"
-metafile = true
-
-[[files]]
-file = "mods/create-northstar-structures.pw.toml"
-hash = "574068bb8aa832eecfeff6720ab3fdf847a09903a2dc0021d7fb7551347db287"
-metafile = true
-
-[[files]]
 file = "mods/create-power-loader.pw.toml"
 hash = "d1a7402cc94a8a857d380f68bb9a19d8981a2b3223068a53d9054e97232f4167"
 metafile = true
@@ -548,16 +538,6 @@ metafile = true
 [[files]]
 file = "mods/noisium.pw.toml"
 hash = "d424a9260ef51bc102e56f0423d91dfabb739ccca8a86eb1c450ea631b739280"
-metafile = true
-
-[[files]]
-file = "mods/northstar-redux.pw.toml"
-hash = "99a253829321625f67fdd2cacee857c4c4569c9a6a14e7adb0eed6ca7ea02dd3"
-metafile = true
-
-[[files]]
-file = "mods/northstar-sable-iris-horizons-bridge.pw.toml"
-hash = "f600eca46a18fdd7ac520a60b7a0a92029e0d4c1374aba42b28dfc8ca4626ac8"
 metafile = true
 
 [[files]]

@@ -1,5 +1,5 @@
 {
- "version": "1.13.1",
+ "version": "1.14.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -277,18 +277,6 @@
    "url": "https://cdn.modrinth.com/data/FTeXqI9v/versions/IwtuwMZy/create-new-age-1.2.0%2Bneoforge-mc1.21.1.jar",
    "algo": "sha512",
    "hash": "5075c6482b800af7044b594ad694855e7d56f386cb0354967eafe99d77e84b4e26ee7f880d287672d24d84ea8086fd074b7695e46632f32f215b31ce859ada72"
-  },
-  {
-   "path": "mods/cnbridge-1.0.0.jar",
-   "url": "https://cdn.modrinth.com/data/Mit4b2tJ/versions/Y91G3nhq/cnbridge-1.0.0.jar",
-   "algo": "sha512",
-   "hash": "3676c8403b3ce27367187f46e4e97f989168c1c0ef94111a157aa095e30f9e4420b1beae9b12ab693de6d9a4d67d10058e95c3aa7aea18d97961096d0c8c5859"
-  },
-  {
-   "path": "mods/northstar_structures-1.1.0.jar",
-   "url": "https://cdn.modrinth.com/data/eqWqcloq/versions/HmklkahQ/northstar_structures-1.1.0.jar",
-   "algo": "sha512",
-   "hash": "9500932eb1aa699c3c839443b51349eeba00960fcf7320c293c9652864a881d23980a445d4867e78b971d958155df451338d52a74587c41bbe3ea05be83bc83d"
   },
   {
    "path": "mods/create_power_loader-2.0.5-mc1.21.1.jar",
@@ -646,18 +634,6 @@
    "url": "https://mediafilez.forgecdn.net/files/10130/10/music_disc_maker-3.1.6-neoforge-1.21.1.jar",
    "algo": "sha1",
    "hash": "081343bb52f102562ca5f43f9ee603ac10f00e74"
-  },
-  {
-   "path": "mods/Northstar-0.6.6+1.21.1.jar",
-   "url": "https://cdn.modrinth.com/data/UZiq3QVW/versions/2xMVbJcV/Northstar-0.6.6%2B1.21.1.jar",
-   "algo": "sha512",
-   "hash": "8babca6fdd67308cc5cc8f67d12b1ff1ba42a95c263ccca8c757292686b9d390cb696d016ccd4e93b584f7c193f0a04b712924e2294849be880664fae4075206"
-  },
-  {
-   "path": "mods/northstar-sable-iris-horizon-bridge-0.6.4+1.21.1.jar",
-   "url": "https://cdn.modrinth.com/data/MSoLk54A/versions/kaxeIMPF/northstar-sable-iris-horizon-bridge-0.6.4%2B1.21.1.jar",
-   "algo": "sha512",
-   "hash": "3a3cade052b4f786a8ae8023640efd1676d7c5b2282c9332c5e315d9bfdd0d58e8da5cce94140934f592d941a9a61fd480a6bee6894b11a3a8a8a0ab3a5bed45"
   },
   {
    "path": "mods/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar",
