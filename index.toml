@@ -386,6 +386,11 @@ hash = "7a60a9640f09e527a7d2bef362ee0e950dc5047a549a2afcb802f266818b7cd4"
 metafile = true
 
 [[files]]
+file = "mods/eyemod.pw.toml"
+hash = "ad1a0b9305fe4ad49b774bcd107c9550b537c91de575d09cd08c57b9ec317b06"
+metafile = true
+
+[[files]]
 file = "mods/farmers-delight.pw.toml"
 hash = "97347efd9e808841d72fe3599da8a11add8422e97f89ae1c85cdfc0acfa18f96"
 metafile = true
@@ -682,7 +687,7 @@ metafile = true
 
 [[files]]
 file = "mods/supercreate-aire-toxico.pw.toml"
-hash = "f3590150714daa58c4d5422ccda27e8c969d14763b08a1fd0550f1fa40caefee"
+hash = "89056871bddf20058fdb28171d63430d6a79a22dc682ce9e785920a0da3fb664"
 metafile = true
 
 [[files]]

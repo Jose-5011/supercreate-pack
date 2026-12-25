@@ -1,5 +1,5 @@
 {
- "version": "1.15.0",
+ "version": "1.15.1",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -444,6 +444,12 @@
    "hash": "b4fea77c1218b248b20a1a75a5e626f963e48bafc56f3c2f5e833ab2592f8ee745844f9e67a75c786f27b632601e9b543583d65c8dd43696401fd2164fc438d3"
   },
   {
+   "path": "mods/neoforge_1.21.1_eyemod_1.1.0.jar",
+   "url": "https://cdn.modrinth.com/data/Tn6DRqsw/versions/GFTjLvpz/neoforge_1.21.1_eyemod_1.1.0.jar",
+   "algo": "sha512",
+   "hash": "3d6af4a72aa1b6263aa95a0f28ed772be3e70b8f539d63b56300410318a4fb3e820a00fdb92e4d95da3784495932cd034dc4635c90b17a249f18aaf9e89a24e4"
+  },
+  {
    "path": "mods/FarmersDelight-1.21.1-1.3.4.jar",
    "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
    "algo": "sha512",
@@ -804,10 +810,10 @@
    "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.13.0.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.13.0/supercreate-1.13.0.jar",
+   "path": "mods/supercreate-1.13.1.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.13.1/supercreate-1.13.1.jar",
    "algo": "sha256",
-   "hash": "9d1f272d9bb593e060547a77201b6e02f9ab404a7f0134503d7dae7b2a7a0f74"
+   "hash": "451855af6064f2c51265611f1fef5c4284f3422b60d0adcb611d6cee96bfe99c"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
