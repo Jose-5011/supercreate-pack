@@ -1,0 +1,13 @@
+name = "Tailcraft (orejas y colas)"
+filename = "tailcraft-1.21.1-neoforge-1.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "423358ca88b3a1ffff7438d6c2e0cf0b068137e8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10354055
+project-id = 1766007

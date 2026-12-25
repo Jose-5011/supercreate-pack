@@ -1,5 +1,5 @@
 {
- "version": "1.14.0",
+ "version": "1.15.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -91,6 +91,12 @@
    "url": "https://cdn.modrinth.com/data/tPLE214j/versions/Ho93yCC3/betterdays-1.21.1-3.3.6.3-NEOFORGE.jar",
    "algo": "sha512",
    "hash": "0eb11977abb06a0c36764019a9299347480bfc728233a2df4e968b368487626728d546ade45a2edcb0e620485189e440c22fc7a99671888a86367514551ac78d"
+  },
+  {
+   "path": "mods/CerbonsAPI-NeoForge-1.21-1.3.0.jar",
+   "url": "https://cdn.modrinth.com/data/GkIc6rRo/versions/5wbxkBQ1/CerbonsAPI-NeoForge-1.21-1.3.0.jar",
+   "algo": "sha512",
+   "hash": "6bd24b718d532cdd0c49150eefc223b4d7c3550bbc81d5c65ed84b704bf3c8e20d3cb3524082688383cc4aba38e190921976b056b84d5755670c5399a7c7e627"
   },
   {
    "path": "mods/chipped-neoforge-1.21.1-4.0.2.jar",
@@ -444,6 +450,12 @@
    "hash": "1f6f8796469f747cff36f477b4f589a3d69613882399f9ee7f86db36c7bca9aa4828731f43db15dc6c7f5a4c1bbe3d4092a232e8cef010b09cec0581848fda90"
   },
   {
+   "path": "mods/Female-Gender-Mod-neoforge-1.21-3.2.2.jar",
+   "url": "https://cdn.modrinth.com/data/bcOsQHnC/versions/kKffHCGl/Female-Gender-Mod-neoforge-1.21-3.2.2.jar",
+   "algo": "sha512",
+   "hash": "99a56830fcb47d7a2f74f4985069e4af0bf1cd8907ccf4c3d2cb593c903a87eeb7fa70dc47e3943b6b320bd97a3530d77d54e4c85ef63462dc838cc735a3097f"
+  },
+  {
    "path": "mods/ferritecore-7.0.3-neoforge.jar",
    "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
    "algo": "sha512",
@@ -636,6 +648,12 @@
    "hash": "081343bb52f102562ca5f43f9ee603ac10f00e74"
   },
   {
+   "path": "mods/MOTS-NeoForge-1.21.1-1.3.0.jar",
+   "url": "https://cdn.modrinth.com/data/WaCchT6K/versions/veASg7rX/MOTS-NeoForge-1.21.1-1.3.0.jar",
+   "algo": "sha512",
+   "hash": "187de06f78e0bc3d8365201341577177620ae389248eec841e2d5444fb25e2aeba04a1c1cda7d3422a000465ab5cb5af44c0b66c667f240764aabcf722cf64ad"
+  },
+  {
    "path": "mods/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar",
    "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/f9RkhlA0/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar",
    "algo": "sha512",
@@ -786,16 +804,22 @@
    "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.12.2.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.12.2/supercreate-1.12.2.jar",
+   "path": "mods/supercreate-1.13.0.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.13.0/supercreate-1.13.0.jar",
    "algo": "sha256",
-   "hash": "987c4eb208d950676ee7ce51469cce998d24d9451f432a0a5a2f7ae92d5eab7e"
+   "hash": "9d1f272d9bb593e060547a77201b6e02f9ab404a7f0134503d7dae7b2a7a0f74"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
    "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/JuYIXjpy/supplementaries-1.21.1-4.1.4-neoforge.jar",
    "algo": "sha512",
    "hash": "13bee8c952bdcd3ad646da308b0b919be4bb35e19e33481cb9281d67279e63a638213a7064c0528709e4aceec2dea197ea360f0b4b83702e65b28f597bee7e96"
+  },
+  {
+   "path": "mods/tailcraft-1.21.1-neoforge-1.4.jar",
+   "url": "https://mediafilez.forgecdn.net/files/10354/55/tailcraft-1.21.1-neoforge-1.4.jar",
+   "algo": "sha1",
+   "hash": "423358ca88b3a1ffff7438d6c2e0cf0b068137e8"
   },
   {
    "path": "mods/tectonic-3.0.28-neoforge-21.1.jar",
@@ -918,7 +942,7 @@
    "path": "config/keybindatlas/sets/supercreate-70.json",
    "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/keybindatlas/sets/supercreate-70.json",
    "algo": "sha256",
-   "hash": "0f5d8b3b53ca8f226304dbed149ed7735dd4f79ae57d30d0c4f365f72b7f3441",
+   "hash": "333e4d320908399e7a90fbc6ecf13fe15822ad7bcef62f67c60ca938260e4f13",
    "preservar": true
   },
   {
@@ -929,10 +953,17 @@
    "preservar": true
   },
   {
+   "path": "config/tailcraft-1.3.json",
+   "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/tailcraft-1.3.json",
+   "algo": "sha256",
+   "hash": "a59532a973601a4cacc8b95c86bf9dcd0b6568dcbb338c5af4f6497100f7a098",
+   "preservar": true
+  },
+  {
    "path": "options.txt",
    "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/options.txt",
    "algo": "sha256",
-   "hash": "0f79b8c638a91770c85f9814d4a4bd3d2f4999459ba6df951e57abc51add2848",
+   "hash": "6dfed5f6bb07b31f05c86fe49af53d1b2d99ff3c8ebc049c1954ee3a4744021e",
    "preservar": true
   },
   {

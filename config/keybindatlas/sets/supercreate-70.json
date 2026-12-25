@@ -1,4 +1,5 @@
 {
+ "version": 1,
  "name": "SuperCreate 70%",
  "bindings": {
   "key.attack": {
@@ -158,7 +159,7 @@
    "modifier": "NONE"
   },
   "gui.xaero_open_settings": {
-   "key": "key.keyboard.right.bracket",
+   "key": "key.keyboard.unknown",
    "modifier": "NONE"
   },
   "gui.xaero_world_map_server_settings": {
@@ -258,16 +259,16 @@
    "modifier": "NONE"
   },
   "iris.keybind.reload": {
-   "key": "key.keyboard.r",
-   "modifier": "CONTROL"
+   "key": "key.keyboard.unknown",
+   "modifier": "NONE"
   },
   "iris.keybind.toggleShaders": {
-   "key": "key.keyboard.k",
-   "modifier": "CONTROL"
-  },
-  "iris.keybind.shaderPackSelection": {
    "key": "key.keyboard.o",
    "modifier": "ALT"
+  },
+  "iris.keybind.shaderPackSelection": {
+   "key": "key.keyboard.unknown",
+   "modifier": "NONE"
   },
   "iris.keybind.wireframe": {
    "key": "key.keyboard.unknown",
@@ -602,8 +603,8 @@
    "modifier": "NONE"
   },
   "key.jade.config": {
-   "key": "key.keyboard.i",
-   "modifier": "CONTROL"
+   "key": "key.keyboard.unknown",
+   "modifier": "NONE"
   },
   "key.jade.show_overlay": {
    "key": "key.keyboard.i",
@@ -706,7 +707,7 @@
    "modifier": "NONE"
   },
   "gui.xaero_minimap_settings": {
-   "key": "key.keyboard.y",
+   "key": "key.keyboard.unknown",
    "modifier": "NONE"
   },
   "gui.xaero_minimap_server_profiles": {
@@ -730,8 +731,8 @@
    "modifier": "NONE"
   },
   "gui.xaero_enlarge_map": {
-   "key": "key.keyboard.z",
-   "modifier": "NONE"
+   "key": "key.keyboard.m",
+   "modifier": "ALT"
   },
   "gui.xaero_toggle_map": {
    "key": "key.keyboard.unknown",
@@ -810,7 +811,7 @@
    "modifier": "NONE"
   },
   "key.let_it_walk.flight": {
-   "key": "key.keyboard.g",
+   "key": "key.keyboard.c",
    "modifier": "NONE"
   },
   "key.let_it_walk.dash": {
@@ -966,6 +967,42 @@
    "modifier": "NONE"
   },
   "key.entityculling.toggle": {
+   "key": "key.keyboard.unknown",
+   "modifier": "NONE"
+  },
+  "key.supercreate.panel": {
+   "key": "key.keyboard.k",
+   "modifier": "CONTROL"
+  },
+  "key.tailcraft.emotes": {
+   "key": "key.keyboard.y",
+   "modifier": "NONE"
+  },
+  "key.tailcraft.greet": {
+   "key": "key.keyboard.y",
+   "modifier": "ALT"
+  },
+  "key.tailcraft.pet": {
+   "key": "key.keyboard.o",
+   "modifier": "NONE"
+  },
+  "key.tailcraft.steer": {
+   "key": "key.keyboard.i",
+   "modifier": "NONE"
+  },
+  "key.amo.open_settings": {
+   "key": "key.keyboard.unknown",
+   "modifier": "NONE"
+  },
+  "key.wildfire_gender.gender_menu": {
+   "key": "key.keyboard.unknown",
+   "modifier": "NONE"
+  },
+  "key.tailcraft.menu": {
+   "key": "key.keyboard.unknown",
+   "modifier": "NONE"
+  },
+  "key.dungeonconfig.open": {
    "key": "key.keyboard.unknown",
    "modifier": "NONE"
   }
