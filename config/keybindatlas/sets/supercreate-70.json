@@ -974,6 +974,14 @@
    "key": "key.keyboard.k",
    "modifier": "CONTROL"
   },
+  "key.supercreate.traje": {
+   "key": "key.keyboard.period",
+   "modifier": "NONE"
+  },
+  "key.supercreate.transformar": {
+   "key": "key.keyboard.comma",
+   "modifier": "NONE"
+  },
   "key.tailcraft.emotes": {
    "key": "key.keyboard.y",
    "modifier": "NONE"

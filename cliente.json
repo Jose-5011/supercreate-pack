@@ -1,5 +1,5 @@
 {
- "version": "1.15.1",
+ "version": "1.16.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -153,10 +153,10 @@
    "hash": "405b7d581a967181c9de1289e0e6b2469b510e5a486cef5225f8b64cbdec37bd7786f9d598ef29b26587d5f7a390823708552bab6ab0163c7bae36a29d5e77fc"
   },
   {
-   "path": "mods/gadgets-and-gizmos-bundled-2.2.1.jar",
-   "url": "https://cdn.modrinth.com/data/Sza3GgEL/versions/Wd7ubGJs/gadgets-and-gizmos-bundled-2.2.1.jar",
+   "path": "mods/gadgets-and-gizmos-bundled-2.2.4.jar",
+   "url": "https://cdn.modrinth.com/data/Sza3GgEL/versions/w3qG0M47/gadgets-and-gizmos-bundled-2.2.4.jar",
    "algo": "sha512",
-   "hash": "ee592a31152f76aa0618d7267e346e06b564b79c9166baa3be615101f10120ecd4cef6688768facdb51568b17d29bb1033eb171327fdb3cd3243af588e1712e9"
+   "hash": "fea955b19d45bc977a8b75805dce31825475b6ea243e7eb15b51c7fdde4d60c348077f5378f3b9eb34de804bb2af3f038b4e24ad2f7b423101b5756cdb41b649"
   },
   {
    "path": "mods/create-aeronautics-lift-patch-1.1.0.jar",
@@ -444,12 +444,6 @@
    "hash": "b4fea77c1218b248b20a1a75a5e626f963e48bafc56f3c2f5e833ab2592f8ee745844f9e67a75c786f27b632601e9b543583d65c8dd43696401fd2164fc438d3"
   },
   {
-   "path": "mods/neoforge_1.21.1_eyemod_1.1.0.jar",
-   "url": "https://cdn.modrinth.com/data/Tn6DRqsw/versions/GFTjLvpz/neoforge_1.21.1_eyemod_1.1.0.jar",
-   "algo": "sha512",
-   "hash": "3d6af4a72aa1b6263aa95a0f28ed772be3e70b8f539d63b56300410318a4fb3e820a00fdb92e4d95da3784495932cd034dc4635c90b17a249f18aaf9e89a24e4"
-  },
-  {
    "path": "mods/FarmersDelight-1.21.1-1.3.4.jar",
    "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
    "algo": "sha512",
@@ -690,6 +684,12 @@
    "hash": "d265016586d39d7e0ac63b064fcad6fd64df79ce885ae81aa1d7a51ba32b4c6849c4b3021b563667eb392599512fe193adfa52b40d99a101ab411dd0b5c5d484"
   },
   {
+   "path": "mods/Quick Skin - NeoForge - 1.21.1-5.1.0.jar",
+   "url": "https://cdn.modrinth.com/data/zAIE84Ch/versions/lKxOdcU0/Quick%20Skin%20-%20NeoForge%20-%201.21.1-5.1.0.jar",
+   "algo": "sha512",
+   "hash": "52bdddc3482ef930be7964f55f4cf67ed434c73c9dd2906f91228eeae76a940d2b24031f60a341e201e9c66f9a943399a6cce136ac7014c6cf6aa87c1168287b"
+  },
+  {
    "path": "mods/ragdoll_reactions-1.21.1-0.8.0.jar",
    "url": "https://cdn.modrinth.com/data/6awFMFjR/versions/ITBE1E6c/ragdoll_reactions-1.21.1-0.8.0.jar",
    "algo": "sha512",
@@ -810,10 +810,10 @@
    "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.13.1.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.13.1/supercreate-1.13.1.jar",
+   "path": "mods/supercreate-1.14.0.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.14.0/supercreate-1.14.0.jar",
    "algo": "sha256",
-   "hash": "451855af6064f2c51265611f1fef5c4284f3422b60d0adcb611d6cee96bfe99c"
+   "hash": "e9a6b36aa462d2bf0398e1173d2be80748ac0f6f6fe44a32f30ee96ae3a010ce"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
@@ -918,6 +918,12 @@
    "hash": "e64c2fc73d2c61f6814d1223ac2a2bb1dda7ed55edb75efef23449475140a42ef2a490c4789f42e022eca96ffa6b50b63de70a2858fc7b257421b36aab5c10b3"
   },
   {
+   "path": "resourcepacks/JustExpressions_v1.2.1.zip",
+   "url": "https://cdn.modrinth.com/data/vPaHlT2U/versions/ZNXAMRW4/JustExpressions_v1.2.1.zip",
+   "algo": "sha512",
+   "hash": "f20f3960caf66863dc7fd99f2cb1a32d574c1861e2b5b7ebb8551b1072460d834c8d680359e2c231888fb324519f350eb7f22c5ae955b04831db87564696a42d"
+  },
+  {
    "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
    "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
    "algo": "sha512",
@@ -927,7 +933,7 @@
    "path": "config/DistantHorizons.toml",
    "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/DistantHorizons.toml",
    "algo": "sha256",
-   "hash": "9bbdb927e16a757e8858b98fc74ca1d6530e34e7febfb27658c5dba3fd62ff85",
+   "hash": "470b409c3dd9b8424d97437a3b1327f99cddb4c309b61e729974a27a1f701b93",
    "preservar": true
   },
   {
@@ -948,7 +954,7 @@
    "path": "config/keybindatlas/sets/supercreate-70.json",
    "url": "https://raw.githubusercontent.com/Jose-5011/supercreate-pack/main/config/keybindatlas/sets/supercreate-70.json",
    "algo": "sha256",
-   "hash": "333e4d320908399e7a90fbc6ecf13fe15822ad7bcef62f67c60ca938260e4f13",
+   "hash": "d4862e808eb92de29e28526ca6f3004dcfcb09cdb86ee1ff094fb74de415655a",
    "preservar": true
   },
   {

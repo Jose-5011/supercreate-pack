@@ -25,8 +25,12 @@ var iconoPNG []byte
 // Icono del perfil en el launcher oficial (acepta un PNG en data URI, como hace el propio instalador de NeoForge).
 var iconoPerfil = "data:image/png;base64," + base64.StdEncoding.EncodeToString(iconoPNG)
 
-// RAM total (GB) -> memoria para el juego: mínimo 4 GB (el pack con Create/Sable no cabe en menos), 6 con 12 GB o más.
+// RAM total (GB) -> memoria para el juego: mínimo 4 GB (el pack con Create/Sable no cabe en menos), 6 con 12 GB o más,
+// 8 con 16 GB (desde 15: Windows no cuenta la RAM reservada para la gráfica integrada).
 func memoriaGB(ram int) int {
+	if ram >= 15 {
+		return 8
+	}
 	if ram >= 12 {
 		return 6
 	}

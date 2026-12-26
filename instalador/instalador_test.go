@@ -17,7 +17,7 @@ import (
 var t0 = time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
 
 func TestMemoria(t *testing.T) {
-	for ram, want := range map[int]int{32: 6, 12: 6, 11: 4, 8: 4, 7: 4, 4: 4, 0: 4} {
+	for ram, want := range map[int]int{32: 8, 16: 8, 15: 8, 14: 6, 12: 6, 11: 4, 8: 4, 7: 4, 4: 4, 0: 4} {
 		if got := memoriaGB(ram); got != want {
 			t.Errorf("ram %d: %d, quería %d", ram, got, want)
 		}

@@ -8,7 +8,7 @@ Se actualiza solo con [packwiz](https://packwiz.infra.link/): al abrir el juego 
 2. Descarga `SuperCreate-Prism.zip` (en *Releases*) y arrástralo a Prism.
 3. Dale al menos **6 GB** de RAM a la instancia.
 4. Ábrelo: la primera vez descarga todos los mods; después solo los cambios.
-5. Activa en el juego **Fresh Animations** (Resource Packs) y **Complementary Reimagined** (Shader Packs).
+5. Activa en el juego **Fresh Animations** (Resource Packs) y, si tienes tarjeta gráfica dedicada, **Complementary Reimagined** (Shader Packs). Con gráfica integrada, juega sin shader o con **MakeUp Ultra Fast**.
 
 ## Instalador (recomendado, cualquier launcher)
 Descarga **SuperCreate-Instalador.exe** de la [última release del instalador](https://github.com/Jose-5011/supercreate-pack/releases/tag/instalador-v1.1.2) y ábrelo.
