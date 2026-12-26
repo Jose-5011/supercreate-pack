@@ -1,5 +1,5 @@
 {
- "version": "1.16.1",
+ "version": "1.16.2",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "servidor": {
@@ -810,10 +810,10 @@
    "nota": "Luciérnagas, polvo, chispas y otros detalles."
   },
   {
-   "path": "mods/supercreate-1.14.1.jar",
-   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.14.1/supercreate-1.14.1.jar",
+   "path": "mods/supercreate-1.14.2.jar",
+   "url": "https://github.com/Jose-5011/supercreate-pack/releases/download/mod-v1.14.2/supercreate-1.14.2.jar",
    "algo": "sha256",
-   "hash": "91363935ac56b13f440b82195753edd267a95a3d980c60d373c074658671175e"
+   "hash": "46224b6172034c8a95dfbd1ef3d8dc7c9e4c2825f22c3d94e25b10f58dd8fea2"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
